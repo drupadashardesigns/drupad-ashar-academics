@@ -1,0 +1,685 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Toilet Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&display=swap">
+<style>
+/* Layout: a single long scroll that reads like the dossier; cobalt opener, white paper for the work, one band per season in its own colour. */
+:root {
+  --paper: #FFFFFF; --ink: #141414; --muted: #55524C; --line: #DAD8D3;
+  --cobalt: #2440E8; --orange: #FF6A2B; --night: #141414;
+  --display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --marker: 'Permanent Marker', 'Comic Sans MS', cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px)) }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink) }
+img { max-width: 100%; display: block }
+a { color: inherit }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+@media (min-width: 760px) { .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)) } }
+.eyebrow, figcaption, .p-meta, .chips li, nav, .label { font-family: var(--mono); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; font-size: 12px }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; margin: 0 }
+
+/* nav */
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--ink); color: #FFFFFF }
+nav .wrap { display: flex; align-items: center; gap: 18px; height: 52px; overflow-x: auto; scrollbar-width: none }
+nav .brand { text-decoration: none; white-space: nowrap; margin-right: auto }
+nav .seasons { display: flex; gap: 6px }
+nav .seasons a { text-decoration: none; padding: 5px 9px; border: 2px solid var(--sc); background: var(--sc); color: #FFFFFF }
+nav .seasons a[style*="#141414"] { border-color: #FFFFFF }
+nav .contact { text-decoration: none; background: var(--orange); color: var(--ink); padding: 5px 9px; white-space: nowrap }
+
+/* hero */
+.hero { background-color: var(--cobalt); color: #FFFFFF; background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px); background-size: 32px 32px }
+.hero .wrap { padding-block: 56px 48px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr) 220px; padding-block: 80px 64px } }
+.hero .tag { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 24px }
+.hero .tag b { background: var(--orange); color: var(--ink); padding: 7px 11px }
+.hero h1 { font-size: clamp(44px, 7.4vw, 92px); line-height: 0.95; max-width: 15ch }
+.hero h1 s { text-decoration-color: var(--orange); text-decoration-thickness: 0.13em; color: rgba(255,255,255,0.72) }
+.hero h1 .mk { font-family: var(--marker); font-weight: 400; color: var(--orange); letter-spacing: 0; display: inline-block; transform: rotate(-5deg); font-size: 1.18em; line-height: 1 }
+.seat { display: none; flex-direction: column; align-items: center; padding-top: 8px }
+@media (min-width: 900px) { .seat { display: flex } }
+.seat i { display: block; background: var(--orange) }
+.seat .tank { width: 220px; height: 72px; border-radius: 14px }
+.seat .hinge { width: 132px; height: 16px; display: flex; justify-content: space-between; background: none }
+.seat .hinge i { width: 26px; height: 16px }
+.seat .bowl { width: 196px; height: 268px; background: none; border: 42px solid var(--orange); border-radius: 50% 50% 50% 50% / 40% 40% 60% 60% }
+.hero-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px }
+.who-big { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -0.01em; display: block }
+.stats { display: flex; flex-wrap: wrap }
+.stats div { border-left: 2px solid #FFFFFF; padding: 8px 18px; display: flex; flex-direction: column }
+.stats b { font-family: var(--display); font-size: 50px; line-height: 1; font-variant-numeric: tabular-nums }
+
+/* question */
+.question .wrap { padding-block: 72px; display: grid; gap: 40px }
+@media (min-width: 900px) { .question .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px } }
+.question h2 { font-size: clamp(44px, 6vw, 76px); line-height: 0.95; margin-bottom: 24px }
+.question h2 em { font-style: normal; color: var(--cobalt) }
+.question p { font-size: 18px; max-width: 34em; margin: 0 0 16px }
+.quote { background: var(--ink); color: #FFFFFF; padding: 20px 24px; margin-top: 28px; max-width: 34em }
+.quote .label { color: var(--orange) }
+.quote blockquote { margin: 8px 0 0; font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.2 }
+.reasons { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink) }
+.reasons li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 20px 0; border-bottom: 3px solid var(--ink) }
+.reasons .label { color: var(--cobalt); padding-top: 8px }
+.reasons strong { font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1; display: block; margin-bottom: 6px }
+
+/* method */
+.method { background: var(--orange) }
+.method .wrap { padding-block: 72px }
+.method h2 { font-size: clamp(40px, 6vw, 72px); line-height: 0.95; margin: 8px 0 32px }
+.conds { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink) }
+.conds a { text-decoration: none; padding: 18px 16px 20px; border-left: 3px solid var(--ink); display: flex; flex-direction: column; gap: 8px }
+.conds a:first-child { border-left: 0; padding-left: 0 }
+.conds b { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1 }
+.conds a:hover b { text-decoration: underline; text-decoration-thickness: 3px }
+.loop { display: grid; gap: 32px; margin-top: 40px }
+@media (min-width: 900px) { .loop { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px } }
+.loop .dark { background: var(--ink); color: #FFFFFF; padding: 24px 28px }
+.loop .dark .label { color: var(--orange) }
+.loop .dark > p { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.15; margin: 10px 0 20px }
+.loop blockquote { margin: 0 0 12px; border-left: 3px solid var(--orange); padding-left: 14px }
+.loop blockquote cite { display: block; font-style: normal; font-family: var(--mono); font-size: 12px; color: #C9C3B8; margin-top: 4px }
+.rules { list-style: none; margin: 10px 0 0; padding: 0; border-top: 2px solid var(--ink) }
+.rules li { font-weight: 600; font-size: 17px; padding: 9px 0; border-bottom: 2px solid var(--ink) }
+
+/* map */
+.mapsec .wrap { padding-block: 72px; display: grid; gap: 32px }
+@media (min-width: 900px) { .mapsec .wrap { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start } }
+.mapsec img { border: 2px solid var(--ink); width: 100%; aspect-ratio: 1 }
+.mapsec h2 { font-size: clamp(40px, 5vw, 60px); line-height: 0.95; margin: 8px 0 16px }
+.legend { list-style: none; margin: 20px 0; padding: 0; border-top: 2px solid var(--ink) }
+.legend li { display: flex; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--ink); font-weight: 600 }
+.legend i { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; color: #FFFFFF; font: 700 11px var(--mono); font-style: normal }
+.legend span { margin-left: auto; font-family: var(--mono); font-size: 13px }
+.big { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1 }
+
+/* seasons */
+.season { border-top: 10px solid var(--sc) }
+.s-head { padding-block: 56px 32px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 900px) { .s-head { grid-template-columns: auto minmax(0, 1fr) 300px; align-items: start } }
+.s-num { font-family: var(--display); font-weight: 800; font-size: clamp(88px, 12vw, 140px); line-height: 0.8; letter-spacing: -0.05em; color: var(--sc) }
+.s-head h2 { font-size: clamp(36px, 5vw, 60px); line-height: 0.95; margin: 6px 0 14px }
+.s-q { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; color: var(--cobalt); margin: 0 0 12px; max-width: 30ch }
+.s-cond { font-family: var(--mono); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 }
+.s-toc { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); counter-reset: p }
+.s-toc li { border-bottom: 1px solid var(--ink); counter-increment: p }
+.s-toc a { display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 9px 0; text-decoration: none }
+.s-toc a::before { content: counter(p); grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--sc); line-height: 1 }
+.s-toc span { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase }
+.s-toc b { font-family: var(--display); font-size: 19px; line-height: 1.1 }
+.s-toc a:hover b { color: var(--sc) }
+
+.project { border-top: 3px solid var(--ink); padding-block: 28px 64px }
+.p-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; margin-bottom: 16px }
+.p-head h3 { font-size: clamp(36px, 5.4vw, 64px); line-height: 0.9 }
+.p-meta { margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right }
+.p-meta .who { background: var(--sc); color: #FFFFFF; padding: 3px 7px }
+.p-intro { display: grid; gap: 14px; margin-bottom: 28px; max-width: 760px }
+.p-intro p { margin: 0; font-size: 17px }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px }
+.chips li { border: 2px solid var(--ink); padding: 4px 8px; font-size: 11px }
+.gallery { display: flex; flex-direction: column; gap: 22px }
+.grow { display: flex; flex-direction: column; gap: 22px; width: 100% }
+@media (min-width: 700px) { .grow { flex-direction: row; gap: 16px; align-items: flex-start } }
+.fig { margin: 0; min-width: 0 }
+.fig img { width: 100%; height: auto; mix-blend-mode: multiply }
+.notes { display: grid; gap: 22px 32px; grid-template-columns: minmax(0, 1fr); margin-top: 8px }
+@media (min-width: 760px) { .notes { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) } }
+figcaption { color: var(--muted); font-size: 11px; margin-top: 8px }
+.note { border-top: 2px solid var(--sc); padding-top: 10px }
+.note span { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase }
+.note p { margin: 6px 0 0; font-size: 16px; max-width: 34em }
+
+/* city */
+.city { background-color: var(--cobalt); color: #FFFFFF; background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 32px 32px }
+.city .wrap { padding-block: 72px }
+.city h2 { font-size: clamp(44px, 6vw, 72px); line-height: 0.95; margin-bottom: 32px }
+.city-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 900px) { .city-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } }
+.nmc { background: var(--paper); color: var(--ink); padding: 24px }
+.nmc .label { color: var(--cobalt) }
+.nmc h3 { font-size: 32px; line-height: 1; margin: 8px 0 12px }
+.nmc p { margin: 0 0 12px }
+.facts { list-style: none; margin: 0; padding: 0 }
+.facts li { border-top: 2px solid #FFFFFF; padding: 14px 0 }
+.facts .label { background: var(--ink); color: var(--orange); padding: 3px 7px; display: inline-block; margin-bottom: 8px }
+.facts p { margin: 0 }
+
+/* offer */
+.offer { background: var(--night); color: #FFFFFF }
+.offer .wrap { padding-block: 72px; display: grid; gap: 40px }
+@media (min-width: 900px) { .offer .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) } }
+.offer h2 { font-size: clamp(44px, 6vw, 72px); line-height: 0.95; color: var(--orange); margin-bottom: 28px }
+.offers { list-style: none; margin: 0; padding: 0; border-top: 2px solid #FFFFFF }
+.offers li { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 2px solid #FFFFFF }
+.offers b { font-family: var(--display); font-size: 22px }
+.offers p { margin: 0; color: #E6E2DA }
+.me img { border: 3px solid var(--orange); width: 100%; aspect-ratio: 4 / 3; object-fit: cover }
+.me h3 { font-size: 30px; margin: 18px 0 8px }
+.me p { color: #E6E2DA; margin: 0 }
+.reach { margin-top: 32px }
+.reach .label { color: var(--orange) }
+.reach .addr { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px }
+.reach code { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 3vw, 28px); user-select: all }
+.reach button { font: 700 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; background: var(--orange); color: var(--ink); border: 0; padding: 7px 11px; cursor: pointer }
+footer { background: var(--night); color: #A9A49B; border-top: 1px solid #333 }
+footer .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase }
+
+/* ---------- motion: everything is visible without JS; the html.mo class turns motion on ---------- */
+.hero h1 .strike { position: relative; color: rgba(255,255,255,0.72); white-space: nowrap }
+.hero h1 .strike::after { content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: 0.13em; background: var(--orange); transform-origin: left center }
+.prog { position: absolute; left: 0; bottom: -3px; height: 3px; width: 100%; background: var(--sc, var(--orange)); transform-origin: left center; transform: scaleX(0); transition: background-color .4s }
+nav { --sc: var(--orange) }
+nav .seasons a { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s }
+nav .seasons a.on { transform: translateY(-2px); box-shadow: 0 3px 0 #FFFFFF }
+.chips li { transition: background-color .2s, color .2s }
+.chips li:hover { background: var(--ink); color: #FFFFFF }
+.s-toc a { transition: transform .25s cubic-bezier(.2,.8,.2,1) }
+.s-toc a:hover { transform: translateX(6px) }
+.fig img { cursor: zoom-in }
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(255,255,255,.97); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: max(16px, env(safe-area-inset-top, 0px)) 16px 16px; opacity: 0; pointer-events: none; transition: opacity .3s; cursor: zoom-out }
+.lb.open { opacity: 1; pointer-events: auto }
+.lb img { max-width: min(96vw, 1600px); max-height: 84vh; width: auto; height: auto; transform: scale(.96); transition: transform .45s cubic-bezier(.2,.8,.2,1) }
+.lb.open img { transform: none }
+.lb p { font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  html.mo .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 70ms) }
+  html.mo .rv.in { opacity: 1; transform: none }
+  html.mo .fig.rv { transform: none }
+  html.mo .fig.rv img { clip-path: inset(0 100% 0 0); transition: clip-path 1.1s cubic-bezier(.65,0,.2,1); transition-delay: calc(var(--i, 0) * 110ms) }
+  html.mo .fig.rv.in img { clip-path: inset(0 0 0 0) }
+  html.mo .season { border-top: 0; position: relative }
+  html.mo .season::before { content: ""; display: block; height: 10px; background: var(--sc); transform: scaleX(0); transform-origin: left center; transition: transform 1.2s cubic-bezier(.65,0,.2,1) }
+  html.mo .season.in::before { transform: none }
+  html.mo .s-num { display: inline-block; clip-path: inset(0 0 100% 0); transform: translateY(30%); transition: clip-path .9s cubic-bezier(.2,.8,.2,1) .25s, transform .9s cubic-bezier(.2,.8,.2,1) .25s }
+  html.mo .season.in .s-num { clip-path: inset(-10% -10% -10% -10%); transform: none }
+  html.mo .hero .tag, html.mo .hero h1, html.mo .hero-foot { animation: up .9s cubic-bezier(.2,.8,.2,1) both }
+  html.mo .hero h1 { animation-delay: .12s }
+  html.mo .hero-foot { animation-delay: .5s }
+  html.mo .hero h1 .strike::after { animation: strike .55s cubic-bezier(.65,0,.35,1) 1s both }
+  html.mo .hero h1 .mk { animation: mark .6s cubic-bezier(.3,1.6,.5,1) 1.45s both }
+  html.mo .seat .tank { animation: lid 1s cubic-bezier(.3,1.4,.5,1) .7s both }
+  html.mo .seat .hinge, html.mo .seat .bowl { animation: up .9s cubic-bezier(.2,.8,.2,1) .45s both }
+  html.mo .seat:hover .tank { animation: flush .7s ease-in-out }
+  html.mo .seat .bowl { transition: transform .6s cubic-bezier(.3,1.5,.5,1) }
+  html.mo .seat:hover .bowl { transform: rotate(-4deg) }
+}
+@keyframes up { from { opacity: 0; transform: translateY(28px) } to { opacity: 1; transform: none } }
+@keyframes strike { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes mark { from { opacity: 0; transform: rotate(-22deg) scale(.4) } to { opacity: 1; transform: rotate(-5deg) scale(1) } }
+@keyframes lid { from { opacity: 0; transform: translateY(-60px) rotate(-8deg) } to { opacity: 1; transform: none } }
+@keyframes flush { 0%, 100% { transform: none } 30% { transform: translateY(-10px) rotate(-3deg) } 60% { transform: translateY(2px) rotate(1deg) } }
+</style>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">The Toilet Studio</a>
+    <div class="seasons"><a href="#season-1" style="--sc: #141414">01</a><a href="#season-2" style="--sc: #2440E8">02</a><a href="#season-3" style="--sc: #7B2FD0">03</a><a href="#season-4" style="--sc: #0B6E4F">04</a><a href="#season-5" style="--sc: #D6246E">05</a></div>
+    <a class="contact" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="tag eyebrow"><b>The Toilet Studio</b><span>5 seasons · 2022 to 2024 · I.D.E.A.S, Nagpur</span></p>
+      <h1>How much architecture can the <span class="strike">smallest building</span> <span class="mk">toilet</span> hold?</h1>
+    </div>
+    <div class="seat" aria-hidden="true"><i class="tank"></i><span class="hinge"><i></i><i></i></span><i class="bowl"></i></div>
+    <div class="hero-foot">
+      <div><span class="who-big">Ar. Drupad Ashar</span><span>Tutor, The Toilet Studio · Assistant Professor, I.D.E.A.S, Nagpur</span></div>
+      <div class="stats"><div><b>5</b><span class="eyebrow">Studios</span></div><div><b>72</b><span class="eyebrow">Students</span></div><div><b>~60</b><span class="eyebrow">Toilets designed</span></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="question">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">The question</p>
+      <h2>Why the <em>toilet?</em></h2>
+      <p>A public toilet is a few square metres. Yet it carries everything a larger building carries: a site, a structure, an envelope, light and air, water in and water out, materials that survive constant use, and a public that has every reason to distrust it.</p>
+      <p>Between 2022 and 2024, five studios held the toilet fixed and changed one condition around it each semester. Each studio is an attempt at the same question. None of them closes it.</p>
+      <div class="quote"><span class="label">From the studio brief, Winter 2024</span><blockquote>"Bringing the vast world of toilets to mainstream architecture education."</blockquote></div>
+    </div>
+    <ul class="reasons">
+      <li><span class="label">01</span><div><strong>The smallest.</strong>Small enough for one student to draw every junction, every pipe and every fixture.</div></li>
+      <li><span class="label">02</span><div><strong>The most neglected.</strong>Rarely designed, rarely maintained, rarely discussed without embarrassment. Caring for it is a lesson in responsibility.</div></li>
+      <li><span class="label">03</span><div><strong>Nothing can be faked.</strong>It is used, washed and judged every day. A wrong detail shows.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="method">
+  <div class="wrap">
+    <p class="eyebrow">The method</p>
+    <h2>One building. Five conditions.</h2>
+    <div class="conds">
+      <a href="#season-1"><span class="eyebrow">S1 · Winter 2022</span><b>+ a second program</b><span>Toilet Beyond Toilets</span></a>
+      <a href="#season-2"><span class="eyebrow">S2 · Summer 2023</span><b>+ only the city's salvage</b><span>The Malba Toilet</span></a>
+      <a href="#season-3"><span class="eyebrow">S3 · Winter 2023</span><b>+ an existing building</b><span>Toilet as an Extension</span></a>
+      <a href="#season-4"><span class="eyebrow">S4 · Summer 2024</span><b>+ a real client</b><span>The Footpath Toilet</span></a>
+      <a href="#season-5"><span class="eyebrow">S5 · Winter 2024</span><b>+ water</b><span>The Park Toilet</span></a>
+    </div>
+    <div class="loop">
+      <div class="dark">
+        <span class="label">The loop</span>
+        <p>Every season ends with a written list of what fell short, by tutor and TA. The next brief is written against it.</p>
+        <blockquote>"Design should have been introduced earlier rather than later."<cite>Malba review · Dec 2023</cite></blockquote>
+        <blockquote>"More site visits that demonstrate the process of construction and plumbing will benefit students greatly."<cite>Footpath review · May 2024</cite></blockquote>
+      </div>
+      <div>
+        <span class="eyebrow">Rules that held all five seasons</span>
+        <ul class="rules">
+          <li>No idea is called impractical. Build it on paper.</li>
+          <li>Start with your own toilet: draw its supply and drainage.</li>
+          <li>Take things apart: the exploded axo comes first.</li>
+          <li>Leave the classroom: live cases, field trips, tours.</li>
+          <li>Review with the people who build, a plumber included.</li>
+          <li>No final drawings until the design passes five checks.</li>
+          <li>Publish every student's technical details.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mapsec">
+  <div class="wrap">
+    <img src="img/map.jpg" alt="Map of Nagpur with the sites of the student projects across five seasons" loading="lazy">
+    <div>
+      <p class="eyebrow">The city as site</p>
+      <h2>One city. Every site.</h2>
+      <p>Every project was designed for a real place in Nagpur: markets, a railway station, flyovers, parks, the edge of a dump yard.</p>
+      <ul class="legend">
+        <li><i style="background: #141414">1</i>Toilet Beyond Toilets<span>3</span></li>
+        <li><i style="background: #2440E8">2</i>The Malba Toilet<span>11</span></li>
+        <li><i style="background: #7B2FD0">3</i>Toilet as an Extension<span>3</span></li>
+        <li><i style="background: #0B6E4F">4</i>The Footpath Toilet<span>10</span></li>
+        <li><i style="background: #D6246E">5</i>The Park Toilet<span>2</span></li>
+      </ul>
+      <p class="big">29 sites</p>
+      <p class="eyebrow" style="color: var(--muted)">Large pins: projects shown here · pins at locality level · base map © Google 2024</p>
+    </div>
+  </div>
+</section>
+
+
+  <section class="season" id="season-1" style="--sc: #141414">
+    <div class="wrap">
+      <header class="s-head">
+        <span class="s-num">01</span>
+        <div class="s-title">
+          <p class="eyebrow">Season 1 · Winter 2022 · 13 students</p>
+          <h2>Toilet Beyond Toilets</h2>
+          <p class="s-q">What else can a toilet be when it answers to the place it stands in?</p>
+          <p class="s-cond">+ a second program beside the toilet</p>
+        </div>
+        <ol class="s-toc"><li><a href="#season-1-pratham-gemnani"><span>Pratham Gemnani</span><b>Market Toilet</b></a></li><li><a href="#season-1-shrirang-baigane"><span>Shrirang Baigane</span><b>The Gaderobes</b></a></li><li><a href="#season-1-sanskruti-bhagat"><span>Sanskruti Bhagat</span><b>Sunken toilet</b></a></li></ol>
+      </header>
+      
+    <article class="project" id="season-1-pratham-gemnani">
+      <header class="p-head">
+        <h3>Market Toilet</h3>
+        <p class="p-meta"><span class="who">PRATHAM GEMNANI</span><span>SITABULDI MARKET, NAGPUR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>A toilet where three lanes of Sitabuldi market meet, built in stone and steel. A wall shields it from the crowd and the noise. Stairs give the street a place to sit and climb to a jharokha that looks over the market during festivals and rallies.</p>
+        <ul class="chips"><li>STONE AND STEEL</li><li>PASSIVE COOLING</li><li>JHAROKHA</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 1.415 1 0"><img src="img/b48bd89bf333eb35cca2fd352e5983d6.jpg" alt="Satellite view of the Sitabuldi market lanes with the site marked" loading="lazy" decoding="async" width="1415" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 2.341 1 0"><img src="img/44db3937eaca5faaea6b7fbafa64dba9.jpg" alt="The jharokha above a passing rally" loading="lazy" decoding="async" width="2341" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 1.347 1 0"><img src="img/ba5a9c8cb2ca955184999cde29329f28.jpg" alt="Cut-away axonometric of the toilet among the market buildings" loading="lazy" decoding="async" width="1347" height="1000"><figcaption>AXONOMETRIC</figcaption></figure><figure class="fig" style="flex: 0.667 1 0"><img src="img/0b86fa539eb0d90ae7cc1d50cecbab95.jpg" alt="Sitabuldi market at night" loading="lazy" decoding="async" width="667" height="1000"><figcaption>SITE AT NIGHT</figcaption></figure><figure class="fig" style="flex: 2.341 1 0"><img src="img/f51221e055d9dc2f56f98132e2685f2b.jpg" alt="Stepped seating against the screening wall" loading="lazy" decoding="async" width="2341" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 0.667 1 0"><img src="img/6717de717589cc12da4d9e911e33373b.jpg" alt="Shoppers in a Sitabuldi lane at night" loading="lazy" decoding="async" width="667" height="1000"></figure><figure class="fig" style="flex: 0.840 1 0"><img src="img/b75f7fbd35b7ab4d092491fad34aaf7e.jpg" alt="Cut-away axonometric showing the cubicles and stair" loading="lazy" decoding="async" width="840" height="1000"></figure><figure class="fig" style="flex: 1.984 1 0"><img src="img/06ffd58ecc59a99266f15d5bbdf8904c.jpg" alt="Street elevation with the raised jharokha" loading="lazy" decoding="async" width="1984" height="1000"><figcaption>ELEVATION</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 2.044 1 0"><img src="img/pratham_dd.jpg" alt="Section through the toilets, the jharokha and the septic tank" loading="lazy" decoding="async" width="2044" height="1000"><figcaption>SECTION DD&#x27;</figcaption></figure></div><div class="notes"><div class="note"><span style="color: #141414">01 · INSIDE</span><p>Cubicles and the wash area sit behind the screening wall. The stairs rise over them to the jharokha.</p></div><div class="note"><span style="color: #141414">02 · ELEVATION</span><p>From the lane: a solid base, the steps, and the jharokha projecting out as a landmark you can see from a distance.</p></div></div></div>
+    </article>
+    <article class="project" id="season-1-shrirang-baigane">
+      <header class="p-head">
+        <h3>The Gaderobes</h3>
+        <p class="p-meta"><span class="who">SHRIRANG BAIGANE</span><span>SITABULDI MAIN ROAD, NAGPUR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>Garderobe is the medieval word for a toilet. The site, on Sitabuldi&#x27;s crowded fashion street, holds an old stone heritage structure, and the design takes its character from it: a pavilion and gathering space that manages the rush of the market. Later developed as a concept for NMC&#x27;s Mor Bhavan bus terminal.</p>
+        <ul class="chips"><li>TENSILE FABRIC</li><li>STAINLESS STEEL</li><li>YELLOW SANDSTONE</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 1.533 1 0"><img src="img/5f0519100160777f087805721c34dc9b.jpg" alt="The old stone building on the site, with the market in front" loading="lazy" decoding="async" width="1533" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 2.143 1 0"><img src="img/e2ba5b58ed0abcfe9076ea55657aa580.jpg" alt="Render of the pavilion with a wave-shaped tensile roof and stairs on both sides" loading="lazy" decoding="async" width="2143" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 0.821 1 0"><img src="img/a3359b39506eb45239e2255d53a4d650.jpg" alt="Sketch of the heritage arch on the site" loading="lazy" decoding="async" width="821" height="1000"><figcaption>HERITAGE</figcaption></figure><figure class="fig" style="flex: 0.981 1 0"><img src="img/dbfd8d64336d4fdc682072595c85ae7d.jpg" alt="Plans at lintel level and interior plan" loading="lazy" decoding="async" width="981" height="1000"><figcaption>PLANS</figcaption></figure><figure class="fig" style="flex: 2.320 1 0"><img src="img/shrirang_aa.jpg" alt="Section through the pavilion and the tensile roof" loading="lazy" decoding="async" width="2320" height="1000"><figcaption>SECTION AA&#x27;</figcaption></figure><figure class="fig" style="flex: 1.117 1 0"><img src="img/1337e7d55bf5e42d1d16b3bc36dec5f9.jpg" alt="Sections BB and AA through the pavilion" loading="lazy" decoding="async" width="1117" height="1000"><figcaption>SECTIONS</figcaption></figure></div></div>
+    </article>
+    <article class="project" id="season-1-sanskruti-bhagat">
+      <header class="p-head">
+        <h3>Sunken toilet</h3>
+        <p class="p-meta"><span class="who">SANSKRUTI BHAGAT</span><span>[SITE], NAGPUR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>The toilets sit below the street, around a stepped well that steps down from ground level to the foyer. A stair and a tunnel under the road lead down to them. Above ground, partition walls rotate and umbrella canopies fold open in three stages, so the surface stays open to the street.</p>
+        <ul class="chips"><li>BELOW GROUND</li><li>TUNNEL UNDER THE ROAD</li><li>ROTATING WALLS</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 2.154 1 0"><img src="img/sk_elev.jpg" alt="North elevation with the canopies above ground" loading="lazy" decoding="async" width="2154" height="1000"><figcaption>NORTH ELEVATION</figcaption></figure><figure class="fig" style="flex: 1.893 1 0"><img src="img/sk_bb.jpg" alt="Section through the stepped well and the toilets below ground" loading="lazy" decoding="async" width="1893" height="1000"><figcaption>SECTION B-B&#x27;</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 0.552 1 0"><img src="img/sk_plan.jpg" alt="Plan at toilet level with the tunnel" loading="lazy" decoding="async" width="552" height="1000"><figcaption>TOILET LEVEL PLAN</figcaption></figure><figure class="fig" style="flex: 1.701 1 0"><img src="img/sk_cc.jpg" alt="Section through the stair and the tunnel" loading="lazy" decoding="async" width="1701" height="1000"><figcaption>SECTION C-C&#x27;</figcaption></figure><figure class="fig" style="flex: 1.303 1 0"><img src="img/sk_walls.jpg" alt="Isometric of the rotating partition walls" loading="lazy" decoding="async" width="1303" height="1000"><figcaption>ROTATING PARTITION WALLS</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.303 1 0"><img src="img/sk_stair.jpg" alt="Section through a toilet under the stepped seating" loading="lazy" decoding="async" width="1303" height="1000"><figcaption>TOILET AND STAIR</figcaption></figure><figure class="fig" style="flex: 1.803 1 0"><img src="img/sk_tunnel.jpg" alt="Tunnel construction details" loading="lazy" decoding="async" width="1803" height="1000"><figcaption>TUNNEL DETAILS</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 0.758 1 0"><img src="img/sk_stages.jpg" alt="The canopy opening in three stages" loading="lazy" decoding="async" width="758" height="1000"><figcaption>CANOPY, STAGES 1 TO 3</figcaption></figure><figure class="fig" style="flex: 2.622 1 0"><img src="img/sk_found.jpg" alt="Foundation details" loading="lazy" decoding="async" width="2622" height="1000"><figcaption>FOUNDATION DETAILS</figcaption></figure></div></div>
+    </article>
+    </div>
+  </section>
+  <section class="season" id="season-2" style="--sc: #2440E8">
+    <div class="wrap">
+      <header class="s-head">
+        <span class="s-num">02</span>
+        <div class="s-title">
+          <p class="eyebrow">Season 2 · Summer 2023 · 14 students · TA Ar. Vojesh Pahawa</p>
+          <h2>The Malba Toilet</h2>
+          <p class="s-q">Can a community build its toilet from what the city throws away?</p>
+          <p class="s-cond">+ only salvage from around the site</p>
+        </div>
+        <ol class="s-toc"><li><a href="#season-2-om-sarode"><span>Om Sarode</span><b>Vatsaru</b></a></li><li><a href="#season-2-gaurav-parwani"><span>Gaurav Parwani</span><b>Vishramvat</b></a></li><li><a href="#season-2-netal-sadani"><span>Netal Sadani</span><b>A Gimmick</b></a></li></ol>
+      </header>
+      
+    <article class="project" id="season-2-om-sarode">
+      <header class="p-head">
+        <h3>Vatsaru</h3>
+        <p class="p-meta"><span class="who">OM SARODE</span><span>BHANDEWADI, HB TOWN SQUARE, NAGPUR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>A public toilet that is also a bus stop, a gathering space and a wastewater recycling unit, beside the city&#x27;s dump yard. Built from malba found within 1.5 km of the site. A DEWATS unit cleans the channel beside it, and the agriculture school next door experiments with the treated water.</p>
+        <ul class="chips"><li>DIVYANG BLOCK</li><li>WOMEN: 3 WC, WASH, FEEDING ROOM</li><li>MEN: 4 URINALS, 4 WC</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 1.464 1 0"><img src="img/0431738e76271e4b3dd5dbd891052eb8.jpg" alt="Site context diagram of the Bhandewadi site along the main road" loading="lazy" decoding="async" width="1464" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 2.667 1 0"><img src="img/bfe6426d0903e2f45b54a8f17d92f94c.jpg" alt="Vatsaru from the street: gabion walls of broken brick, planted panels and a timber roof under the flyover" loading="lazy" decoding="async" width="2667" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 1.777 1 0"><img src="img/e20e7be381fb92678bd1c508ca9d4400.jpg" alt="Interior of the wash area lit from above, between gabion walls" loading="lazy" decoding="async" width="1777" height="1000"></figure><figure class="fig" style="flex: 1.777 1 0"><img src="img/f6bb6cb2cbb51aac7adfa68e91ca5ea0.jpg" alt="Passage with circular mirrors and a skylight along the gabion wall" loading="lazy" decoding="async" width="1777" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 1.333 1 0"><img src="img/2fdda0c3b297ab9f2b538d99d0455959.jpg" alt="Physical model of Vatsaru on the grass" loading="lazy" decoding="async" width="1333" height="1000"><figcaption>MODEL</figcaption></figure><figure class="fig" style="flex: 1.333 1 0"><img src="img/5e147b74f82531019289c03532e6ee9f.jpg" alt="Physical model showing the perforated block and the folded roof" loading="lazy" decoding="async" width="1333" height="1000"><figcaption>MODEL</figcaption></figure><figure class="fig" style="flex: 1.752 1 0"><img src="img/53c92b4c544f74becca47673c831f6a2.jpg" alt="Axonometric of Vatsaru along the road and flyover" loading="lazy" decoding="async" width="1752" height="1000"><figcaption>AXONOMETRIC</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 2.884 1 0"><img src="img/om_cc.jpg" alt="Section through the toilet block and the bus stop" loading="lazy" decoding="async" width="2884" height="1000"><figcaption>SECTION CC</figcaption></figure><figure class="fig" style="flex: 1.363 1 0"><img src="img/66b015abd67424d08980222efab9f661.jpg" alt="Footing detail: box section, gazette plate, nut and bolt, RCC and stone" loading="lazy" decoding="async" width="1363" height="1000"><figcaption>FOOTING</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.048 1 0"><img src="img/1e30271577b9b18914273906cf8c9c74.jpg" alt="Wall junction detail: malba between 50 by 50 box sections, screwed, with 1 mm flashing" loading="lazy" decoding="async" width="1048" height="1000"><figcaption>WALL JUNCTION</figcaption></figure><figure class="fig" style="flex: 4.455 1 0"><img src="img/d40788f29d9c556987642812f0b017e9.jpg" alt="Panel section: plastic board, tyre, wood plank, box section and aluminium sheet" loading="lazy" decoding="async" width="4455" height="1000"><figcaption>LAYERED PANEL</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.777 1 0"><img src="img/485f5831d1d7c8a4ddf400259f75ae7d.jpg" alt="Roof layer of shredded coloured plastic between boards" loading="lazy" decoding="async" width="1777" height="1000"></figure><figure class="fig" style="flex: 1.613 1 0"><img src="img/b53ea3468aa7f34a9e96a786c0d3df1f.jpg" alt="Massing with planted gabion panels along the facade" loading="lazy" decoding="async" width="1613" height="1000"></figure></div><div class="notes"><div class="note"><span style="color: #2440E8">01 · FOOTING</span><p>The malba-filled frames stand on an RCC footing: a 50 × 50 box section bolted to a gazette plate, set on stone in 10 mm mortar.</p></div><div class="note"><span style="color: #2440E8">02 · WALL JUNCTION</span><p>Walls are cages of 50 × 50 box section packed with malba, screwed at the corners and capped with 1 mm flashing. Broken brick and tile become the gabion.</p></div><div class="note"><span style="color: #2440E8">03 · LAYERED PANEL</span><p>A panel made only of salvage: 10 mm plastic board, 20 mm tyre and 20 mm wood plank on 25 × 25 box sections, finished in 3 mm aluminium sheet.</p></div><div class="note"><span style="color: #2440E8">ROOF</span><p>The roof is split: one over the whole block and one over each toilet, so foul air vents between them. Its fill is shredded plastic from the dump yard.</p></div><div class="note"><span style="color: #2440E8">WATER</span><p>A DEWATS unit treats the water of the channel beside the toilet. The treated water is reused on site and feeds the planted gabion walls.</p></div></div></div>
+    </article>
+    <article class="project" id="season-2-gaurav-parwani">
+      <header class="p-head">
+        <h3>Vishramvat</h3>
+        <p class="p-meta"><span class="who">GAURAV PARWANI</span><span>UPPALWADI INDUSTRIAL AREA, NAGPUR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>&quot;The Resting Way.&quot; A public toilet with a community space for the factory workers of Uppalwadi, built from malba collected from the factories around it. The circular form keeps every space open and unbounded for the workers&#x27; comfort.</p>
+        <ul class="chips"><li>FACTORY MALBA</li><li>CIRCULAR PLAN</li><li>20 MM PLASTIC BOARD</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 2.107 1 0"><img src="img/ebf3a9b4e4432dc8d3bc0c33c9016500.jpg" alt="Axonometric of the circular toilet among factories and the rail line" loading="lazy" decoding="async" width="2107" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 1.778 1 0"><img src="img/071d5cbbd0c5312f8d5b6e1a4fab4d09.jpg" alt="Aerial render of Vishramvat beside the road and railway" loading="lazy" decoding="async" width="1778" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 3.281 1 0"><img src="img/57aeff5e46d243917f6c24ac9f75aad5.jpg" alt="Site section" loading="lazy" decoding="async" width="3281" height="1000"><figcaption>SITE SECTION</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.736 1 0"><img src="img/gaurav_ee.jpg" alt="Section through the circular toilet under the tent roof" loading="lazy" decoding="async" width="1736" height="1000"><figcaption>SECTION E-E&#x27;</figcaption></figure><figure class="fig" style="flex: 1.015 1 0"><img src="img/852801f1b15e0f4de0d48b0db6d6807d.jpg" alt="Circular plan" loading="lazy" decoding="async" width="1015" height="1000"><figcaption>PLAN</figcaption></figure><figure class="fig" style="flex: 0.830 1 0"><img src="img/775a19da32be3c25474e3748356128b1.jpg" alt="Sections and north elevation with the conical roofs" loading="lazy" decoding="async" width="830" height="1000"><figcaption>SECTIONS AND ELEVATION</figcaption></figure></div></div>
+    </article>
+    <article class="project" id="season-2-netal-sadani">
+      <header class="p-head">
+        <h3>A Gimmick</h3>
+        <p class="p-meta"><span class="who">NETAL SADANI</span><span>BARTAN OLI, ITWARI, NAGPUR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>In the heart of Itwari market, where two streets meet. The toilet comes with a small utensils museum that pays homage to the famous Bartan Oli it stands on. Sack, cardboard and plastic from urban mining build it, along with local water filtration.</p>
+        <ul class="chips"><li>UTENSILS MUSEUM</li><li>SACK, CARDBOARD, PLASTIC</li><li>LOCAL FILTRATION</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 0.905 1 0"><img src="img/7747a3b179557f9d59785b581c119d01.jpg" alt="Map and photo collage of the Itwari market and its utensil shops" loading="lazy" decoding="async" width="905" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 1.421 1 0"><img src="img/netal_plan.jpg" alt="Plan with two circular toilet blocks and a curved court" loading="lazy" decoding="async" width="1421" height="1000"><figcaption>PLAN</figcaption></figure><figure class="fig" style="flex: 3.570 1 0"><img src="img/netal_bb.jpg" alt="Section through the two toilet blocks and the court" loading="lazy" decoding="async" width="3570" height="1000"><figcaption>SECTION BB&#x27;</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 0.903 1 0"><img src="img/ne_urinal.jpg" alt="Urinal section with sack wall" loading="lazy" decoding="async" width="903" height="1000"><figcaption>URINAL, SACK WALL</figcaption></figure><figure class="fig" style="flex: 1.211 1 0"><img src="img/ne_cubical.jpg" alt="Cubicle section with wooden log, cardboard and sack walls" loading="lazy" decoding="async" width="1211" height="1000"><figcaption>CUBICLE</figcaption></figure><figure class="fig" style="flex: 1.164 1 0"><img src="img/ne_found.jpg" alt="Foundation and roof detail" loading="lazy" decoding="async" width="1164" height="1000"><figcaption>FOUNDATION AND ROOF</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 2.648 1 0"><img src="img/ne_plumb.jpg" alt="Plumbing plan of both blocks" loading="lazy" decoding="async" width="2648" height="1000"><figcaption>PLUMBING PLAN</figcaption></figure><figure class="fig" style="flex: 5.585 1 0"><img src="img/ne_materials.jpg" alt="Sacks, plastic bottles, cardboard and malba collected from the market" loading="lazy" decoding="async" width="5585" height="1000"><figcaption>THE MATERIALS: SACKS, BOTTLES AND CARDBOARD FROM THE MARKET</figcaption></figure></div></div>
+    </article>
+    </div>
+  </section>
+  <section class="season" id="season-3" style="--sc: #7B2FD0">
+    <div class="wrap">
+      <header class="s-head">
+        <span class="s-num">03</span>
+        <div class="s-title">
+          <p class="eyebrow">Season 3 · Winter 2023 · 11 students · TA Ar. Vojesh Pahawa</p>
+          <h2>Toilet as an Extension</h2>
+          <p class="s-q">What happens when the toilet stops hiding and becomes the face of a building?</p>
+          <p class="s-cond">+ an existing public building</p>
+        </div>
+        <ol class="s-toc"><li><a href="#season-3-om-thakur"><span>Om Thakur</span><b>Cool-Loo</b></a></li><li><a href="#season-3-pratik-rakshak"><span>Pratik Rakshak</span><b>Travolet</b></a></li><li><a href="#season-3-yashraj-baghele"><span>Yashraj Baghele</span><b>Aşmak</b></a></li></ol>
+      </header>
+      
+    <article class="project" id="season-3-om-thakur">
+      <header class="p-head">
+        <h3>Cool-Loo</h3>
+        <p class="p-meta"><span class="who">OM THAKUR</span><span>NAGPUR MAIN RAILWAY STATION</span></p>
+      </header>
+      <div class="p-intro">
+        <p>An extension to the ticket office at Nagpur&#x27;s main railway station. A wind tower ventilates aluminium cubicles, and the station&#x27;s arches are extended as a resting place for porters. The name plays on the Hindi word coolie, after the station&#x27;s porter community.</p>
+        <ul class="chips"><li>WIND TOWER</li><li>ALUMINIUM CUBICLES</li><li>VORTEX TREATMENT</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 2.049 1 0"><img src="img/3ba94b7dc7e977320f3c6022227690c6.jpg" alt="Site elevation of the toilet against the station building" loading="lazy" decoding="async" width="2049" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 1.356 1 0"><img src="img/1b20a20d6f58c08b94f38077da4757d9.jpg" alt="Isometric of the wind tower and cubicles attached to the station" loading="lazy" decoding="async" width="1356" height="1000"><figcaption>ISOMETRIC</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 2.390 1 0"><img src="img/0bc82cc1b181467a01fcff5a98c6eba1.jpg" alt="Section showing old and new together" loading="lazy" decoding="async" width="2390" height="1000"><figcaption>OLD AND NEW</figcaption></figure><figure class="fig" style="flex: 1.113 1 0"><img src="img/ot_vortex.jpg" alt="Vortex treatment system with baffled tank, anaerobic filter and polishing pond" loading="lazy" decoding="async" width="1113" height="1000"><figcaption>VORTEX TREATMENT SYSTEM</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 0.323 1 0"><img src="img/ot_strip.jpg" alt="Hand-drawn strip of Nagpur station, its arches and its porters" loading="lazy" decoding="async" width="323" height="1000"><figcaption>THE STATION AND ITS PORTERS</figcaption></figure><figure class="fig" style="flex: 1.418 1 0"><img src="img/ot_slab.jpg" alt="Slab strengthening with an MS box section grid" loading="lazy" decoding="async" width="1418" height="1000"><figcaption>SLAB STRENGTHENING</figcaption></figure><figure class="fig" style="flex: 1.563 1 0"><img src="img/ot_basin.jpg" alt="Floor and sunk slab detail and basin detail" loading="lazy" decoding="async" width="1563" height="1000"><figcaption>FLOOR, SUNK SLAB AND BASIN</figcaption></figure></div><div class="grow" style="max-width: 1099px"><figure class="fig" style="flex: 1.773 1 0"><img src="img/ot_tank.jpg" alt="Water tank, flush tank and polycarbonate joint details" loading="lazy" decoding="async" width="1773" height="1000"><figcaption>TANK, FLUSH AND POLYCARBONATE</figcaption></figure></div></div>
+    </article>
+    <article class="project" id="season-3-pratik-rakshak">
+      <header class="p-head">
+        <h3>Travolet</h3>
+        <p class="p-meta"><span class="who">PRATIK RAKSHAK</span><span>LATER: NMC, MOR BHAVAN BUS TERMINAL</span></p>
+      </header>
+      <div class="p-intro">
+        <p>A toilet for people on the move, announced by a red tower of steel screens and platforms. It was later developed as a concept for NMC&#x27;s Mor Bhavan bus terminal, where the tower carries a clock over the bus bays.</p>
+        <ul class="chips"><li>RED STEEL TOWER</li><li>FOR TRAVELLERS</li><li>NMC CONCEPT</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 1.347 1 0"><img src="img/33e2c2c032ed1bcae781d8185f57cb5d.jpg" alt="Isometric of the red tower of screens beside the street" loading="lazy" decoding="async" width="1347" height="1000"><figcaption>ISOMETRIC</figcaption></figure><figure class="fig" style="flex: 2.390 1 0"><img src="img/0bc82cc1b181467a01fcff5a98c6eba1.jpg" alt="Site section through the cubicles and tower" loading="lazy" decoding="async" width="2390" height="1000"><figcaption>SITE SECTION</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 3.939 1 0"><img src="img/7d9f5125148ed5f4f347c2cfc8cde1d6.jpg" alt="Long elevation of the terminal with the clock tower" loading="lazy" decoding="async" width="3939" height="1000"><figcaption>ELEVATION</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 0.313 1 0"><img src="img/bc3f5ac96057c4d57cadbcbffd1f41fd.jpg" alt="Red-ink collage of travellers, buses and the city" loading="lazy" decoding="async" width="313" height="1000"><figcaption>COLLAGE</figcaption></figure><figure class="fig" style="flex: 1.777 1 0"><img src="img/fb96a58816c15a5e62fceef6e564b56b.jpg" alt="Render of the bus terminal with the clock tower and buses" loading="lazy" decoding="async" width="1777" height="1000"><figcaption>LATER: MOR BHAVAN CONCEPT FOR NMC</figcaption></figure></div></div>
+    </article>
+    <article class="project" id="season-3-yashraj-baghele">
+      <header class="p-head">
+        <h3>Aşmak</h3>
+        <p class="p-meta"><span class="who">YASHRAJ BAGHELE</span><span>SARAF CHAMBER (1957), SADAR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>A toilet added to Saraf Chamber, a 1957 building in Sadar, across floors 5 to 8. Instead of hiding in the back, the extension climbs the facade in angled orange planes, and the toilet becomes the building&#x27;s new face.</p>
+        <ul class="chips"><li>FLOORS 5 TO 8</li><li>FACADE EXTENSION</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 1.347 1 0"><img src="img/5d8250bea1ef745d3745f8099504ef73.jpg" alt="Exploded isometric of the extension on the corner building" loading="lazy" decoding="async" width="1347" height="1000"><figcaption>EXPLODED ISOMETRIC</figcaption></figure><figure class="fig" style="flex: 0.610 1 0"><img src="img/06a5fc7a6eec66af2c76d037bcf15ff2.jpg" alt="Section through the extension on the side of Saraf Chamber" loading="lazy" decoding="async" width="610" height="1000"><figcaption>SECTION</figcaption></figure><figure class="fig" style="flex: 2.206 1 0"><img src="img/yb_site.jpg" alt="Site section with Saraf Chamber and its new facade" loading="lazy" decoding="async" width="2206" height="1000"><figcaption>SITE SECTION</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.129 1 0"><img src="img/yb_shark.jpg" alt="Form study" loading="lazy" decoding="async" width="1129" height="1000"><figcaption>FORM STUDY</figcaption></figure><figure class="fig" style="flex: 0.325 1 0"><img src="img/yb_strip.jpg" alt="Hand-drawn collage of the extension and the street" loading="lazy" decoding="async" width="325" height="1000"><figcaption>COLLAGE</figcaption></figure><figure class="fig" style="flex: 1.104 1 0"><img src="img/yb_women.jpg" alt="Study of a women&#x27;s only toilet in Mumbai" loading="lazy" decoding="async" width="1104" height="1000"><figcaption>PRECEDENT: WOMEN&#x27;S ONLY TOILET, MUMBAI</figcaption></figure><figure class="fig" style="flex: 0.956 1 0"><img src="img/yb_sbm.jpg" alt="Study of an SBM toilet" loading="lazy" decoding="async" width="956" height="1000"><figcaption>PRECEDENT: SBM TOILET</figcaption></figure></div></div>
+    </article>
+    </div>
+  </section>
+  <section class="season" id="season-4" style="--sc: #0B6E4F">
+    <div class="wrap">
+      <header class="s-head">
+        <span class="s-num">04</span>
+        <div class="s-title">
+          <p class="eyebrow">Season 4 · Summer 2024 · 14 students · TA Ar. Mayank Borkar</p>
+          <h2>The Footpath Toilet</h2>
+          <p class="s-q">Can the city&#x27;s most neglected spaces hold its most neglected building?</p>
+          <p class="s-cond">+ a real client: NMC&#x27;s own smart-toilet sites</p>
+        </div>
+        <ol class="s-toc"><li><a href="#season-4-kalash-umredkar"><span>Kalash Umredkar</span><b>Samarthya</b></a></li><li><a href="#season-4-karan-pagore"><span>Karan Pagore</span><b>Asthachalay</b></a></li><li><a href="#season-4-kadambari-jathar"><span>Kadambari Jathar</span><b>Swasthi</b></a></li></ol>
+      </header>
+      
+    <article class="project" id="season-4-kalash-umredkar">
+      <header class="p-head">
+        <h3>Samarthya</h3>
+        <p class="p-meta"><span class="who">KALASH UMREDKAR</span><span>NMC SITE, LIBERTY TALKIES, SADAR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>Bamboo and stone with steel and glass, for theatre audiences, auto-rickshaw drivers and passers-by. A sloping roof brings light in through a glass opening. Amphitheatre seating and a ramp sit under a steel and glass canopy, and the water tank stands like a lighthouse carrying the male and female signs.</p>
+        <ul class="chips"><li>BAMBOO AND STONE</li><li>STEEL AND GLASS</li><li>AMPHITHEATRE</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 1.000 1 0"><img src="img/d48e1ed1b880cc57b845d9f32df90fbf.jpg" alt="Satellite key plan with the site marked beside the road" loading="lazy" decoding="async" width="1000" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 1.778 1 0"><img src="img/9b8eee66fb6ecc636a5423b60222119d.jpg" alt="Aerial render of the two triangular blocks with the glass canopy between" loading="lazy" decoding="async" width="1778" height="1000"></figure><figure class="fig" style="flex: 1.205 1 0"><img src="img/876b290bdf1dfa01ca730ae1c90b9c7d.jpg" alt="Isometric of the toilet at the busy junction" loading="lazy" decoding="async" width="1205" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 1.127 1 0"><img src="img/fbf6be66066e5a75777129bd6bbdc508.jpg" alt="Street view under the canopy" loading="lazy" decoding="async" width="1127" height="1000"></figure><figure class="fig" style="flex: 1.777 1 0"><img src="img/7473b70e136b386dc357b8c3d90ffc3f.jpg" alt="Services render of the WCs with supply and drainage against a stone wall" loading="lazy" decoding="async" width="1777" height="1000"><figcaption>SERVICES</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.729 1 0"><img src="img/2ddb384929068d56b4059610827e071d.jpg" alt="Services render of the wash basins" loading="lazy" decoding="async" width="1729" height="1000"><figcaption>SERVICES</figcaption></figure><figure class="fig" style="flex: 0.946 1 0"><img src="img/dc4c0ab1e26e4b48b2529565d53de006.jpg" alt="Rendered plan of two triangular toilet blocks around a timber deck" loading="lazy" decoding="async" width="946" height="1000"><figcaption>PLAN</figcaption></figure><figure class="fig" style="flex: 1.000 1 0"><img src="img/112232f3dee1693194cb89b21e0891b4.jpg" alt="Sketch of the stacked water tank rising over the stone wall" loading="lazy" decoding="async" width="1000" height="1000"><figcaption>THE LIGHTHOUSE TANK</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.000 1 0"><img src="img/e09efb1cef567c5a4c5373c0a2dd10ed.jpg" alt="Sketch of people under the curved glass canopy" loading="lazy" decoding="async" width="1000" height="1000"></figure><figure class="fig" style="flex: 1.000 1 0"><img src="img/d9240940a22db8b37eaf5e0d0904d100.jpg" alt="Sketch of the wash area with stone walls and a triangular skylight" loading="lazy" decoding="async" width="1000" height="1000"></figure><figure class="fig" style="flex: 1.000 1 0"><img src="img/fa9cfe964c0ca1feb64ae87fd83988f3.jpg" alt="Sketch of urinals against a stone wall" loading="lazy" decoding="async" width="1000" height="1000"></figure></div><div class="notes"><div class="note"><span style="color: #0B6E4F">01 · CANOPY</span><p>A curved steel and glass canopy over the ramp and the entrance.</p></div><div class="note"><span style="color: #0B6E4F">02 · WASH AREA</span><p>Rubble-stone walls, a timber slat ceiling, and daylight through the glass opening in the sloping roof.</p></div><div class="note"><span style="color: #0B6E4F">03 · URINALS</span><p>Urinals set into the stone wall, with the supply and drainage drawn to the last joint: 30 mm supply, 75 mm T-joint for drainage.</p></div></div></div>
+    </article>
+    <article class="project" id="season-4-karan-pagore">
+      <header class="p-head">
+        <h3>Asthachalay</h3>
+        <p class="p-meta"><span class="who">KARAN PAGORE</span><span>NMC SITE, AMRAVATI ROAD</span></p>
+      </header>
+      <div class="p-intro">
+        <p>On NMC&#x27;s site at the Bhole Petrol Pump bus stop, Amravati Road. Brick jali walls screen the cubicles, a shallow layer of water sits on their roofs, and hexagonal timber canopies shade a sunken court between the blocks.</p>
+        <ul class="chips"><li>115 MM BRICK</li><li>10 MM POLYCARBONATE</li><li>WATER ROOF</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 1.777 1 0"><img src="img/0c09b90007bd438162176bbec90aa9ff.jpg" alt="Aerial massing of the blocks along the road" loading="lazy" decoding="async" width="1777" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 1.778 1 0"><img src="img/319ac3923fa7612099d001f7e81b8c9f.jpg" alt="Aerial render of the blocks with water roofs and the hexagonal canopies" loading="lazy" decoding="async" width="1778" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 1.777 1 0"><img src="img/8c18938231ef918cecf37f3e98ce9261.jpg" alt="Hexagonal timber canopies over the court" loading="lazy" decoding="async" width="1777" height="1000"></figure><figure class="fig" style="flex: 1.777 1 0"><img src="img/304e4f40a7846838d992d75f5c6ba987.jpg" alt="Street view of the brick jali walls" loading="lazy" decoding="async" width="1777" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 1.777 1 0"><img src="img/442447c11cc6a0ce39a5afcf59818adc.jpg" alt="Top view of the timber canopies" loading="lazy" decoding="async" width="1777" height="1000"></figure><figure class="fig" style="flex: 1.777 1 0"><img src="img/304e4f40a7846838d992d75f5c6ba987.jpg" alt="Brick jali walls from the street" loading="lazy" decoding="async" width="1777" height="1000"></figure></div><div class="grow" style="max-width: 1102px"><figure class="fig" style="flex: 1.777 1 0"><img src="img/3b3dc5877994f8c9bde19d090cce8b62.jpg" alt="Water held on the cubicle roofs" loading="lazy" decoding="async" width="1777" height="1000"></figure></div><div class="notes"><div class="note"><span style="color: #0B6E4F">01 · JALI</span><p>115 mm brick walls laid in a stepped jali: privacy for the cubicles, air and light through the gaps.</p></div><div class="note"><span style="color: #0B6E4F">02 · WATER ROOF</span><p>The cubicle roofs hold a shallow layer of water. The services are drawn joint by joint in PVC: elbow, T-joint, door bend and union.</p></div></div></div>
+    </article>
+    <article class="project" id="season-4-kadambari-jathar">
+      <header class="p-head">
+        <h3>Swasthi</h3>
+        <p class="p-meta"><span class="who">KADAMBARI JATHAR</span><span>NMC SITE, JAITALA MARKET ROAD</span></p>
+      </header>
+      <div class="p-intro">
+        <p>A corner toilet on NMC&#x27;s site at Jaitala Market Road. Its curved walls follow the turn of the street. Cubicles of 1.0 × 1.5 m line a brick wall, and the services are drawn down to the aluminium box, the anchor bolt and the drain channel.</p>
+        <ul class="chips"><li>CORNER SITE</li><li>BRICK WALL</li><li>1.0 × 1.5 M CUBICLES</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 1.385 1 0"><img src="img/8dd058686ebccf91669c0ba1254fa064.jpg" alt="Context view of the toilet on the street corner" loading="lazy" decoding="async" width="1385" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 1.778 1 0"><img src="img/7a85e05781cebdb60abf27736c3bddd7.jpg" alt="Aerial render of the curved block at the street corner" loading="lazy" decoding="async" width="1778" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 3.391 1 0"><img src="img/ae12966bf93865b256e35285d38cfb3a.jpg" alt="Site elevation along the street" loading="lazy" decoding="async" width="3391" height="1000"><figcaption>ELEVATION</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.129 1 0"><img src="img/84551526cd531b5595c7e0f7994ea0f5.jpg" alt="Street view along the curved wall" loading="lazy" decoding="async" width="1129" height="1000"></figure><figure class="fig" style="flex: 1.038 1 0"><img src="img/169d184703f8703772434ca98f1852e8.jpg" alt="View of the entrance with people" loading="lazy" decoding="async" width="1038" height="1000"></figure><figure class="fig" style="flex: 1.580 1 0"><img src="img/6535609f7fa625401ef294d1c96a7184.jpg" alt="Cut-away render of an Indian WC showing brick, pipes and plaster" loading="lazy" decoding="async" width="1580" height="1000"></figure></div><div class="grow"><figure class="fig" style="flex: 1.777 1 0"><img src="img/5f5856f8591735553635cc5308a7ba62.jpg" alt="Cut-away render of a western WC with its soil pipe" loading="lazy" decoding="async" width="1777" height="1000"></figure><figure class="fig" style="flex: 1.777 1 0"><img src="img/a1556dd6e98891a5a6d3882c2faeeb89.jpg" alt="Render of the wash basins with exposed pipes on a brick wall" loading="lazy" decoding="async" width="1777" height="1000"></figure></div><div class="notes"><div class="note"><span style="color: #0B6E4F">01 · INDIAN WC</span><p>The wall is peeled back to show the brick, the supply line in blue behind the plaster, and the pan set into its sunken floor.</p></div><div class="note"><span style="color: #0B6E4F">02 · WESTERN WC</span><p>A wall-hung WC with its frame, cistern line and soil pipe shown in the cut, down to the floor below.</p></div><div class="note"><span style="color: #0B6E4F">03 · WASH BASINS</span><p>A row of basins on a concrete counter, with the supply above and the waste line running along the brick wall.</p></div></div></div>
+    </article>
+    </div>
+  </section>
+  <section class="season" id="season-5" style="--sc: #D6246E">
+    <div class="wrap">
+      <header class="s-head">
+        <span class="s-num">05</span>
+        <div class="s-title">
+          <p class="eyebrow">Season 5 · Winter 2024 · 20 students · TA Ar. Mayank Borkar</p>
+          <h2>The Park Toilet</h2>
+          <p class="s-q">What can a toilet give back to its site through the water that moves through it?</p>
+          <p class="s-cond">+ water: supply, drainage and treatment</p>
+        </div>
+        <ol class="s-toc"><li><a href="#season-5-urja-zilpe"><span>Urja Zilpe</span><b>Betwixt</b></a></li><li><a href="#season-5-sudarshan-veryani"><span>Sudarshan Veryani</span><b>The Toiletarium</b></a></li><li><a href="#season-5-shreya-patinge"><span>Shreya Patinge</span><b>Tranquil Rest</b></a></li></ol>
+      </header>
+      
+    <article class="project" id="season-5-urja-zilpe">
+      <header class="p-head">
+        <h3>Betwixt</h3>
+        <p class="p-meta"><span class="who">URJA ZILPE</span><span>LENDHRA PARK, NAGPUR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>Two curved blocks, for women and for men, on either side of a planted court on the park&#x27;s walking loop, beside the green gym and playground. Sized from her own count of park users over an eight-hour day, with separate supply and drainage for each side.</p>
+        <ul class="chips"><li>EXPOSED BRICK, LIME PLASTER</li><li>TANKS: 680 L AND 900 L</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 0.614 1 0"><img src="img/60c7d9160c7d7f8b5ef5180326e5f436.jpg" alt="Axonometric of the two curved blocks in the park" loading="lazy" decoding="async" width="614" height="1000"><figcaption>AXONOMETRIC</figcaption></figure><figure class="fig" style="flex: 1.333 1 0"><img src="img/446915a2265f2ae606f896649c7b2728.jpg" alt="Site photos of Lendhra Park and the design stages" loading="lazy" decoding="async" width="1333" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 1.509 1 0"><img src="img/e307ebe49ecc93c08b3aedabc2bdd779.jpg" alt="Isometric of a toilet cubicle with its pipes" loading="lazy" decoding="async" width="1509" height="1000"><figcaption>TOILET ISO</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 6.294 1 0"><img src="img/a768ce09ecd0c912e0429291e06935a2.jpg" alt="Site section through the park" loading="lazy" decoding="async" width="6294" height="1000"><figcaption>SITE SECTION</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.795 1 0"><img src="img/cacc087be0a1016b03a01bb3a7dbfafa.jpg" alt="Plan of Betwixt on the park path" loading="lazy" decoding="async" width="1795" height="1000"><figcaption>PLAN</figcaption></figure><figure class="fig" style="flex: 1.816 1 0"><img src="img/89eaaaa3ed50fa9e4611d0caaf7c89b8.jpg" alt="Section through both blocks and the court" loading="lazy" decoding="async" width="1816" height="1000"><figcaption>SECTION</figcaption></figure></div></div>
+    </article>
+    <article class="project" id="season-5-sudarshan-veryani">
+      <header class="p-head">
+        <h3>The Toiletarium</h3>
+        <p class="p-meta"><span class="who">SUDARSHAN VERYANI</span><span>CONGRESS NAGAR PARK, NAGPUR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>Beside the garden&#x27;s gazebo and play area. A row of sawtooth Mangalore-tile roofs on steel trusses brings daylight in. Waterless urinals, IPS flooring with epoxy, lime plaster on brick, and an on-site treatment system, with tanks worked out from peak-hour visitor counts.</p>
+        <ul class="chips"><li>WATERLESS URINALS</li><li>TANKS: 5,800 L AND 4,200 L</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 0.614 1 0"><img src="img/3948b31cfec655766a11bd83a655fe1a.jpg" alt="Axonometric of the sawtooth roofs in the park" loading="lazy" decoding="async" width="614" height="1000"><figcaption>AXONOMETRIC</figcaption></figure><figure class="fig" style="flex: 1.333 1 0"><img src="img/e7a1d7e96d8d5b25542d95a7aea4df8f.jpg" alt="Site photos of Congress Nagar Park and the design stages" loading="lazy" decoding="async" width="1333" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 1.509 1 0"><img src="img/9313f23ec0150718a7b80058c8c0504b.jpg" alt="Isometric of a toilet with its pipes and finishes" loading="lazy" decoding="async" width="1509" height="1000"><figcaption>TOILET ISO</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 6.294 1 0"><img src="img/48cc372d0ae4da6d4c590f4b287d6c23.jpg" alt="Site section through the park" loading="lazy" decoding="async" width="6294" height="1000"><figcaption>SITE SECTION</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.795 1 0"><img src="img/a9b9df78f16d606d40fe5ed78d251391.jpg" alt="Plan of The Toiletarium around a circular court" loading="lazy" decoding="async" width="1795" height="1000"><figcaption>PLAN</figcaption></figure><figure class="fig" style="flex: 1.816 1 0"><img src="img/62aa2b515e31022f0de20b3251659492.jpg" alt="Section through the sawtooth roofs" loading="lazy" decoding="async" width="1816" height="1000"><figcaption>SECTION</figcaption></figure></div></div>
+    </article>
+    <article class="project" id="season-5-shreya-patinge">
+      <header class="p-head">
+        <h3>Tranquil Rest</h3>
+        <p class="p-meta"><span class="who">SHREYA PATINGE</span><span>[PARK NAME], NAGPUR</span></p>
+      </header>
+      <div class="p-intro">
+        <p>Women&#x27;s and men&#x27;s blocks at either end of an oval yoga ground around an existing tree, with a timber platform raised into the canopy and water tanks above the roofs. Acrylic roof glazing, zeolite plaster, and a wash basin built around a citrus tree in an earthen pot.</p>
+        <ul class="chips"><li>YOGA GROUND</li><li>ZEOLITE PLASTER</li><li>INDIAN AND WESTERN WC</li></ul>
+      </div>
+      <div class="gallery"><div class="grow"><figure class="fig" style="flex: 0.614 1 0"><img src="img/309129d24bd8005a26743d944e685bf2.jpg" alt="Axonometric of the two blocks around the tree" loading="lazy" decoding="async" width="614" height="1000"><figcaption>AXONOMETRIC</figcaption></figure><figure class="fig" style="flex: 1.333 1 0"><img src="img/539e4a29292c6ab0c88b724be43c4afe.jpg" alt="Site photos of the garden and the design stages" loading="lazy" decoding="async" width="1333" height="1000"><figcaption>SITE</figcaption></figure><figure class="fig" style="flex: 1.509 1 0"><img src="img/cee29761b98ac45cc1c74d4b521da4f9.jpg" alt="Isometric of the urinals and brick wall" loading="lazy" decoding="async" width="1509" height="1000"><figcaption>URINALS ISO</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 6.272 1 0"><img src="img/5078c583bae9a05b92774dc3881164ad.jpg" alt="Site section through the garden" loading="lazy" decoding="async" width="6272" height="1000"><figcaption>SITE SECTION</figcaption></figure></div><div class="grow"><figure class="fig" style="flex: 1.795 1 0"><img src="img/33abd9fb119d34c68a2a93ccc6cc740f.jpg" alt="Plan with the oval yoga ground between the blocks" loading="lazy" decoding="async" width="1795" height="1000"><figcaption>PLAN</figcaption></figure><figure class="fig" style="flex: 1.816 1 0"><img src="img/0a6f8588a317efe0d77527e12fbd1d64.jpg" alt="Section through both blocks and the tree platform" loading="lazy" decoding="async" width="1816" height="1000"><figcaption>SECTION</figcaption></figure></div></div>
+    </article>
+    </div>
+  </section>
+
+<section class="city">
+  <div class="wrap">
+    <h2>Out in the city.</h2>
+    <div class="city-grid">
+      <div class="nmc">
+        <span class="label">A real client · 2024</span>
+        <h3>Nagpur Municipal Corporation</h3>
+        <p>Brief and sites set with the Additional Municipal Commissioner. 14 students each designed for one of NMC's smart-toilet sites. Presented to NMC on 21 January and 2 February 2024; three earlier student concepts developed for the Mor Bhavan bus terminal.</p>
+        <p><strong>The collaboration stalled when NMC was hesitant to change its existing BOQs.</strong></p>
+      </div>
+      <ul class="facts">
+        <li><span class="label">In public</span><p>Exhibition "Toilet", 23 Sep 2023, with the talk "Toilet No Toilet" by Monik Shah, Compartment S4. A four-part 361BIT film series, Jan 2024.</p></li>
+        <li><span class="label">External review</span><p>Every season reported to CEPT University, with good, average and below-average student samples per exercise.</p></li>
+        <li><span class="label">Guests</span><p>Ar. Pranav Kakde, whose toilet design won second prize in the ACA international competition. Monik Shah, Compartment S4.</p></li>
+        <li><span class="label">On the road</span><p>Mumbai (Made in Mumbai, RC Architects' Lightbox toilet), Melghat, Ahmedabad, Bhuj and Rajkot, Auroville, and CSV Wardha twice.</p></li>
+        <li><span class="label">After the studio</span><p>Om Sarode and Gaurav Parwani entered Vatsaru in [COMPETITION, RESULT].</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" style="color: #A9A49B">What I offer</p>
+      <h2>Bring the question to your school.</h2>
+      <ul class="offers">
+        <li><b>Workshop</b><p>A compressed season with your students: one toilet, one condition, drawn down to the last pipe.</p></li>
+        <li><b>Studio</b><p>A full semester as visiting faculty, design and construction taught as one studio.</p></li>
+        <li><b>Talk</b><p>Five seasons of the toilet, for students, faculty or a conference.</p></li>
+        <li><b>Exhibition</b><p>The series as a travelling show of panels, models and drawings.</p></li>
+      </ul>
+      <div class="reach">
+        <span class="label">Get in touch</span>
+        <div class="addr"><code id="email">adrupad@gmail.com</code><button type="button" id="copy-email" data-copy="adrupad@gmail.com">Copy</button></div>
+        <div class="addr"><code id="phone">+91 95298 85589</code><button type="button" id="copy-phone" data-copy="+91 95298 85589">Copy</button></div>
+      </div>
+    </div>
+    <div class="me">
+      <img src="img/team.jpg" alt="Drupad Ashar with students of the studio" loading="lazy">
+      <h3>Ar. Drupad Ashar</h3>
+      <p>Assistant Professor at I.D.E.A.S, Nagpur, since 2022, where he studied (B.Arch, 2018). Five years at Malik Architecture, including site architect on the Confidence Group Headquarters, Nagpur. Founder of a design studio in Nagpur. Since 2025 he also runs the Visualisation and Communication studio.</p>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>The Toilet Studio · <a href="../" style="color:inherit;text-decoration:underline">Drupad Ashar</a></span><span>B.Arch Level 2 Studio · I.D.E.A.S, Nagpur</span></div></footer>
+
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy');
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
+    try {
+      navigator.clipboard.writeText(t).then(done, function () { select(b); });
+    } catch (err) { select(b); }
+  });
+});
+
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav = document.querySelector('nav');
+  if (nav && !nav.querySelector('.prog')) { var pb = document.createElement('i'); pb.className = 'prog'; nav.appendChild(pb); }
+  var prog = document.querySelector('.prog');
+  var chips = [].slice.call(document.querySelectorAll('nav .seasons a'));
+  var seasons = [].slice.call(document.querySelectorAll('.season'));
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (prog) prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+    var cur = null;
+    seasons.forEach(function (sec) { if (sec.getBoundingClientRect().top < window.innerHeight * 0.4) cur = sec; });
+    chips.forEach(function (a) { a.classList.toggle('on', !!cur && a.getAttribute('href') === '#' + cur.id); });
+    if (nav) nav.style.setProperty('--sc', cur ? getComputedStyle(cur).getPropertyValue('--sc') : 'var(--orange)');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* count the hero numbers up */
+  if (!reduce) [].slice.call(document.querySelectorAll('.stats b')).forEach(function (b) {
+    var m = b.textContent.match(/^([^0-9]*)([0-9]+)$/); if (!m) return;
+    var pre = m[1], n = +m[2], t0 = null;
+    b.textContent = pre + '0';
+    setTimeout(function () { requestAnimationFrame(function step(t) {
+      if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1100); k = 1 - Math.pow(1 - k, 3);
+      b.textContent = pre + Math.round(n * k); if (k < 1) requestAnimationFrame(step);
+    }); }, 700);
+  });
+
+  /* lightbox for drawings */
+  var lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = '<img alt=""><p></p>'; document.body.appendChild(lb);
+  document.addEventListener('click', function (ev) {
+    var img = ev.target.closest && ev.target.closest('.fig img');
+    if (img) { var li = lb.querySelector('img'); li.src = img.src; li.alt = img.alt; var c = img.parentNode.querySelector('figcaption'); lb.querySelector('p').textContent = c ? c.textContent : img.alt; lb.classList.add('open'); return; }
+    if (lb.classList.contains('open') && ev.target.closest('.lb')) lb.classList.remove('open');
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') lb.classList.remove('open'); });
+
+  if (reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('mo');
+  var groups = [
+    ['.question .wrap > *', 1], ['.method .wrap > *', 1], ['.conds > *', 1], ['.rules li', 1], ['.mapsec .wrap > *', 1], ['.legend li', 1],
+    ['.s-title > *', 1], ['.s-toc li', 1], ['.p-head', 0], ['.p-intro', 0], ['.notes .note', 1], ['.city .wrap > *', 1], ['.city-grid > *', 1], ['.offers > *', 1], ['.offer .wrap > *', 1]
+  ];
+  var els = [];
+  groups.forEach(function (g) {
+    var seen = new Map();
+    [].slice.call(document.querySelectorAll(g[0])).forEach(function (el) {
+      if (el.classList.contains('rv')) return;
+      var k = el.parentNode, i = seen.get(k) || 0; seen.set(k, i + 1);
+      el.classList.add('rv'); el.style.setProperty('--i', g[1] ? Math.min(i, 8) : 0); els.push(el);
+    });
+  });
+  [].slice.call(document.querySelectorAll('.grow')).forEach(function (row) {
+    [].slice.call(row.children).forEach(function (f, i) { f.classList.add('rv'); f.style.setProperty('--i', i); els.push(f); });
+  });
+  var io = new IntersectionObserver(function (ents) {
+    ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.concat(seasons).forEach(function (el) { io.observe(el); });
+  /* anything already on screen at load */
+  setTimeout(function () { els.concat(seasons).forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in'); }); }, 60);
+})();
+function select(b) {
+  var c = b.previousElementSibling, r = document.createRange(); r.selectNodeContents(c);
+  var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected';
+}
+</script>
+
+</body></html>

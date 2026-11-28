@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drupad Ashar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an energetic young educator's home: confident, warm, plain words
+   IDEA the cover of a studio pin-up: three doors, each in the colour of the series behind it
+   PICTURE three full-height doors (cobalt toilet series, night visualisation series, the workshop room at night)
+   COLOUR white paper, ink, orange accent shared with both studio pages; cobalt and night belong to their series
+   TYPE Bricolage Grotesque display, Inter text, JetBrains Mono for small labels, matching the studio pages
+   LAYOUT name across the top, three columns beneath: a count over each door; one view per tab via the hash; stacks below 720px */
+:root{color-scheme:light;--paper:#fff;--ink:#141414;--muted:#5a5750;--line:#dad8d3;--orange:#ff6a2b;--cobalt:#2440e8;--night:#0d0d10;--steel:#8fb3ff;--soft:#f4f3ef;
+--display:'Bricolage Grotesque','Arial Narrow',system-ui,sans-serif;--body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.label{font:700 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.muted{color:var(--muted)}
+nav{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:6px;min-height:56px;flex-wrap:wrap}
+nav .me{font:800 18px/1 var(--display);text-decoration:none;margin-right:auto;padding:8px 0}
+nav .tab{font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:11px 12px;border-radius:30px;color:#cfcdc8}
+nav .tab:hover{color:#fff}
+nav .tab[aria-current=page]{background:var(--orange);color:var(--ink)}
+.view{display:none}
+.view.on{display:block}
+.band{padding-block:clamp(40px,6vw,88px)}
+/* home */
+.hello-band{padding-bottom:clamp(28px,4vw,48px)}
+.hello{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hello h1{font-size:clamp(52px,9vw,128px);line-height:.9}
+.hello h1 span{color:var(--orange)}
+.hello p{font-size:19px;max-width:30em;margin:0}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column;border-top:3px solid var(--ink)}
+.col{display:contents}
+.col+.col .count{border-left:1px solid var(--line)}
+.count{padding:18px max(16px,2.4vw) 22px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}
+.count b{font:800 clamp(56px,6vw,84px)/.9 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.count em{font:800 clamp(22px,2.2vw,30px)/1 var(--display);font-style:normal;letter-spacing:-.02em;color:var(--orange)}
+.count p{grid-column:1/-1;margin:12px 0 0;font-size:15px;color:var(--muted);max-width:30em}
+.door{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(78vh,640px);padding:28px max(16px,2.4vw);text-decoration:none;color:#fff;overflow:hidden}
+.door svg.art{position:absolute;inset:0;width:100%;height:100%}
+.door svg.glyph{position:relative;flex:1 1 0;width:100%;min-height:120px;margin:8px 0 28px;overflow:visible}
+.door>*:not(svg.art):not(img){position:relative;z-index:1}
+.door .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door h2{font-size:clamp(28px,2.8vw,40px);margin:10px 0 14px;max-width:13ch}
+.door .go{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;background:var(--orange);color:var(--ink);padding:12px 14px;align-self:flex-start}
+.door:hover .go{background:#fff}
+.d-toilet{background:var(--cobalt)}
+.d-vis{background:var(--night)}
+.d-vis .label{color:var(--steel)}
+.d-ws{background:var(--night)}
+.d-ws .label{color:#C9C7C2}
+.d-ws svg.glyph{width:80%;align-self:center}
+/* teaching */
+.intro h1{font-size:clamp(40px,6vw,76px);margin-bottom:16px}
+.intro p{font-size:18px;max-width:40em;margin:0}
+.series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
+.s-card{display:flex;flex-direction:column;color:#fff;padding:clamp(24px,3vw,40px);min-height:560px;position:relative;overflow:hidden}
+.s-card.t{background:var(--cobalt);background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:32px 32px}
+.s-card.v{background:radial-gradient(120% 80% at 80% 110%,#1d2a52 0%,var(--night) 60%)}
+.s-card .when{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.s-card .when b{background:var(--orange);color:var(--ink);padding:6px 10px;font:700 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.s-card .when span{border:1.5px solid rgba(255,255,255,.6);padding:5px 9px;font:700 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.s-card h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:18px}
+.s-card p{margin:0 0 18px;color:rgba(255,255,255,.88);max-width:34em}
+.s-card ul{list-style:none;padding:0;margin:0 0 28px;border-top:2px solid rgba(255,255,255,.7)}
+.s-card li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.3);display:flex;gap:14px;justify-content:space-between}
+.s-card li b{font-family:var(--display);font-size:20px;white-space:nowrap;text-align:right}
+.s-card li b.wrapb{white-space:normal;max-width:16em}
+.s-card .open{margin-top:auto;align-self:flex-start;display:inline-flex;gap:10px;align-items:center;background:var(--orange);color:var(--ink);text-decoration:none;font:700 13px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:15px 18px;min-height:44px}
+.s-card .open:hover{background:#fff}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+/* workshops */
+.ws-hero{position:relative;background:var(--night);color:#fff;overflow:hidden}
+.ws-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 64%;opacity:.7}
+.ws-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,16,.94) 0%,rgba(13,13,16,.7) 45%,rgba(13,13,16,.15) 100%)}
+.ws-hero .wrap{position:relative;z-index:1;padding-block:clamp(64px,10vw,140px) clamp(32px,4vw,48px)}
+.ws-hero .label{color:var(--orange)}
+.ws-hero h1{font-size:clamp(44px,7vw,96px);line-height:.92;margin:14px 0 20px;max-width:10ch}
+.ws-hero p{font-size:18px;max-width:30em;margin:0;color:#dcdad5}
+.facts{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));margin-top:clamp(32px,5vw,64px);border-top:2px solid rgba(255,255,255,.75)}
+.facts div{padding:12px 12px 0 0}
+.facts b{display:block;font:800 clamp(24px,2.8vw,36px)/1.05 var(--display)}
+.facts span{font-size:13px;color:#b9b7b1}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:28px}
+.quotes blockquote{margin:0;border-left:4px solid var(--orange);padding:4px 0 4px 18px;font:600 clamp(19px,1.8vw,23px)/1.3 var(--display);letter-spacing:-.01em}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,4vw,56px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.sec-h h2{font-size:clamp(34px,4.4vw,56px)}
+.sec-h p{margin:0;font-size:17px;color:var(--muted);max-width:38em}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,40px) clamp(16px,2.4vw,32px)}
+.mod .imgs{display:flex;align-items:center;gap:8px;background:var(--soft);padding:10px}
+.mod .imgs img{flex:1 1 0;width:0;height:clamp(120px,14vw,190px);object-fit:cover}
+.mod .imgs i{flex:none;font:700 18px/1 var(--mono);font-style:normal;color:var(--orange)}
+.mod .imgs.wide img{height:clamp(150px,17vw,230px);object-fit:contain;background:#1d1d22}
+.mod .head{display:flex;gap:12px;align-items:baseline;margin-top:14px}
+.mod .head .label{color:var(--orange)}
+.mod h3{font-size:24px}
+.mod p{margin:6px 0 0;color:var(--muted);max-width:36em}
+.photos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.photos figure{margin:0;position:relative}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos .w{grid-column:span 6;height:min(62vw,620px)}
+.photos .p{grid-column:span 2;height:clamp(260px,34vw,460px)}
+.photos .h{grid-column:span 3;height:clamp(200px,26vw,360px)}
+.photos figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#fff;padding:5px 8px;font:700 11px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.work{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.work figure{margin:0}
+.work img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--soft)}
+.work figcaption{margin-top:8px;font:600 15px/1.2 var(--display)}
+.names{margin-top:28px;padding-top:16px;border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:16px}
+.names p{margin:0;font-size:16px;line-height:1.8}
+.invite{background:var(--orange)}
+.inv{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.inv h2{font-size:clamp(38px,5vw,64px);margin-bottom:16px}
+.inv p{font-size:18px;margin:0 0 12px;max-width:32em}
+.contact{background:var(--ink);color:#fff;padding:24px 26px}
+.contact .label{color:var(--orange)}
+.contact a,.contact span.v{display:block;font:700 clamp(20px,2.2vw,26px)/1.3 var(--display);text-decoration:none;margin:6px 0 16px;overflow-wrap:anywhere}
+.contact a:hover{text-decoration:underline}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about .pic img{width:100%;aspect-ratio:911/1000;object-fit:cover}
+.about .pic{position:sticky;top:80px}
+.about h1{font-size:clamp(44px,6vw,80px);margin-bottom:20px}
+.about .lead{font-size:20px;line-height:1.5;margin:0 0 16px}
+.about p{margin:0 0 14px;max-width:38em}
+.tl{list-style:none;padding:0;margin:32px 0 0;border-top:3px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl .label{color:var(--muted);padding-top:3px}
+.tl b{font-family:var(--display);font-size:19px;letter-spacing:-.01em}
+.tl span{display:block;color:var(--muted);font-size:15px}
+.tl a{color:var(--cobalt);font-weight:600}
+.about .contact{margin-top:32px}
+footer{background:var(--ink);color:#cfcdc8;padding-block:28px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px}
+footer a{color:#fff}
+@media(max-width:900px){.doors{grid-template-rows:none;grid-auto-flow:row}.doors,.series,.mods,.quotes{grid-template-columns:minmax(0,1fr)}.door{min-height:580px}.col+.col .count{border-left:0;border-top:3px solid var(--ink)}.hello,.sec-h,.inv,.about{grid-template-columns:minmax(0,1fr)}.about .pic{position:static;max-width:420px}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.work{grid-template-columns:repeat(3,minmax(0,1fr))}.s-card{min-height:0}}
+@media(max-width:600px){.hello{grid-template-columns:minmax(0,1fr)}.photos .p{grid-column:span 2;height:240px}.work figure:first-child{grid-column:span 2}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.photos .h{grid-column:span 6}.work{grid-template-columns:repeat(2,minmax(0,1fr))}.names{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}nav .me{width:100%}nav .tab{padding:11px 10px}}
+@media(prefers-reduced-motion:no-preference){.door svg .float{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+<div class="wrap">
+<a class="me" href="#">Drupad Ashar</a>
+<a class="tab" href="#teaching" data-v="teaching">Teaching</a>
+<a class="tab" href="#workshops" data-v="workshops">Workshops</a>
+<a class="tab" href="#about" data-v="about">About</a>
+</div>
+</nav>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<div class="wrap band hello-band">
+<div class="hello">
+<h1>Drupad<br>Ashar<span>.</span></h1>
+<p>Architect and Assistant Professor at I.D.E.A.S, Nagpur. Since 2022 I've taught nine design studios in two series, each built on one question, and a workshop that puts AI tools in architecture students' hands.</p>
+</div>
+</div>
+<div class="doors">
+<div class="col">
+<div class="count"><b>60</b><em>toilets</em><p>About sixty, designed by 2nd and 3rd year students across five studios. Set in parks, on footpaths and under bridges; some built from waste.</p></div>
+<a class="door d-toilet" href="toilet/">
+<svg class="art" viewBox="0 0 400 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="rgba(255,255,255,.14)"/></pattern></defs>
+<rect width="400" height="640" fill="url(#grid)"/>
+</svg>
+<svg class="glyph" viewBox="80 50 240 376" aria-hidden="true"><g class="float"><g fill="#ff6a2b"><rect x="90" y="60" width="220" height="72" rx="14"/><rect x="134" y="132" width="26" height="16"/><rect x="240" y="132" width="26" height="16"/><path fill-rule="evenodd" d="M102 255A98 107 0 0 1 298 255A98 161 0 0 1 102 255ZM144 255A56 65 0 0 1 256 255A56 119 0 0 1 144 255Z"/></g></g></svg>
+<span class="label">Teaching · 2022 to 2025 · 5 studios</span>
+<h2>How much architecture can the smallest building hold?</h2>
+<span class="go">The Toilet Studio ↗</span>
+</a>
+</div>
+<div class="col">
+<div class="count"><b>3</b><em>worlds</em><p>Enchanted City, Calderra and Lodestone, written and built from scratch so students design with nothing to copy. Four studios.</p></div>
+<a class="door d-vis" href="visualisation/">
+<svg class="art" viewBox="0 0 400 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<defs><radialGradient id="glow" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#2a3d78"/><stop offset="1" stop-color="#0d0d10"/></radialGradient></defs>
+<rect width="400" height="640" fill="url(#glow)"/>
+<g fill="#8fb3ff" id="stars"></g>
+<path d="M0 420 L60 380 L110 404 L170 350 L230 396 L290 360 L340 392 L400 370 V640 H0Z" fill="#14182a"/>
+</svg>
+<svg class="glyph" viewBox="40 136 320 188" aria-hidden="true"><g class="float"><circle cx="200" cy="230" r="86" fill="none" stroke="#8fb3ff" stroke-width="2" vector-effect="non-scaling-stroke"/><ellipse cx="200" cy="230" rx="150" ry="34" fill="none" stroke="#8fb3ff" stroke-width="1.5" opacity=".7" vector-effect="non-scaling-stroke"/><circle cx="200" cy="230" r="46" fill="#ff6a2b"/></g></svg>
+<span class="label">Teaching · 2025 to 2026 · 4 studios</span>
+<h2>What do you design for a place no one has ever seen?</h2>
+<span class="go">The Visualisation Studio ↗</span>
+</a>
+</div>
+<div class="col">
+<div class="count"><b>35</b><em>students</em><p>Four days, eight workflows, from the first node on an empty canvas to a print-ready render. May 2026.</p></div>
+<a class="door d-ws" href="#workshops">
+<svg class="art" viewBox="0 0 400 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.4" fill="rgba(255,255,255,.18)"/></pattern></defs>
+<rect width="400" height="640" fill="url(#dots)"/>
+</svg>
+<svg class="glyph" viewBox="50 86 318 258" aria-hidden="true"><g class="float">
+<g fill="none" stroke="#ff6a2b" stroke-width="4" stroke-linecap="round"><path d="M178 136C214 136 196 196 232 196"/><path d="M178 286C214 286 196 248 232 248"/></g>
+<g fill="#ff6a2b"><rect x="58" y="96" width="120" height="80" rx="12"/><rect x="58" y="226" width="120" height="110" rx="12"/><rect x="232" y="150" width="128" height="150" rx="12"/></g>
+<g fill="#0d0d10"><rect x="58" y="118" width="120" height="3"/><rect x="58" y="248" width="120" height="3"/><rect x="232" y="172" width="128" height="3"/>
+<rect x="74" y="136" width="60" height="7" rx="3.5"/><rect x="74" y="152" width="84" height="7" rx="3.5"/><rect x="74" y="266" width="76" height="7" rx="3.5"/><rect x="74" y="282" width="52" height="7" rx="3.5"/><rect x="74" y="298" width="88" height="7" rx="3.5"/><rect x="74" y="314" width="40" height="7" rx="3.5"/>
+<rect x="248" y="188" width="96" height="96" rx="4"/>
+<circle cx="178" cy="136" r="7"/><circle cx="178" cy="286" r="7"/><circle cx="232" cy="196" r="7"/><circle cx="232" cy="248" r="7"/></g>
+<g fill="#ff6a2b"><circle cx="318" cy="212" r="9"/><path d="M252 280L282 238L300 258L318 236L340 280Z"/></g>
+</g>
+</svg>
+<span class="label">Workshop · May 2026 · 35 participants</span>
+<h2>ComfyUI for Architects</h2>
+<span class="go">See the workshop →</span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- TEACHING -->
+<section class="view" id="v-teaching">
+<div class="wrap band">
+<div class="intro">
+<h1>Teaching</h1>
+<p>Design studios for 2nd and 3rd year B.Arch students at I.D.E.A.S, Nagpur. Each series takes one question and keeps asking it, a different way each semester. Pick a series to open its full page.</p>
+</div>
+<div class="series">
+<article class="s-card t">
+<div class="when"><b>2022 to 2025</b><span>Toilets as a Second Space</span></div>
+<h2>How much architecture can the smallest building hold?</h2>
+<p>Five studios used the public toilet, the smallest building students will ever design, to teach responsibility toward public infrastructure and the technical weight of the profession. No idea was dismissed as impractical.</p>
+<ul>
+<li><span>Studios</span><b>5</b></li>
+<li><span>Toilets designed</span><b>about 60</b></li>
+<li><span>Students per studio</span><b>12 to 14</b></li>
+<li><span>Variations</span><b class="wrapb">parks, under bridges, waste materials, extensions</b></li>
+</ul>
+<a class="open" href="toilet/">Open the Toilet Studio ↗</a>
+</article>
+<article class="s-card v">
+<div class="when"><b>2025 to 2026</b><span>Visualisation and Communication</span></div>
+<h2>What do you design for a place no one has ever seen?</h2>
+<p>I build a story and a world; students design inside it, with nothing to copy. The point is not fantasy or fancy drawings, but how far students can take a thought and execute it when there is no reference to lean on.</p>
+<ul>
+<li><span>Studios</span><b>4</b></li>
+<li><span>Worlds built</span><b class="wrapb">Enchanted City, Calderra, Lodestone</b></li>
+<li><span>Lodestone</span><b>run twice</b></li>
+</ul>
+<a class="open" href="visualisation/">Open the Visualisation Studio ↗</a>
+</article>
+</div>
+<p class="note">Each series opens as its own page, with the briefs, the method and the students' work.</p>
+</div>
+</section>
+
+<!-- WORKSHOPS -->
+<section class="view" id="v-workshops">
+<header class="ws-hero">
+<img src="img/ws-dark-room.jpg" alt="">
+<div class="wrap">
+<span class="label">Workshop · I.D.E.A.S, Nagpur</span>
+<h1>ComfyUI for Architects</h1>
+<p>A four-day, hands-on workshop where architecture students built their own AI image workflows from scratch and ran them on their own drawings. Developed and run through D.A.D.</p>
+<div class="facts">
+<div><b>27 to 30 May</b><span>2026</span></div>
+<div><b>4 days</b><span>at I.D.E.A.S, Nagpur</span></div>
+<div><b>35</b><span>participants</span></div>
+<div><b>8</b><span>modules, M1 to M8</span></div>
+<div><b>0</b><span>lines of code needed</span></div>
+</div>
+</div>
+</header>
+
+<div class="wrap band">
+<div class="sec-h"><h2>Where it started</h2><p>Three problems architecture students run into every semester. The workshop was built to answer them.</p></div>
+<div class="quotes">
+<blockquote>“I changed the material of my design from brick to metal. Now I have to redo the whole model.”</blockquote>
+<blockquote>“My prof wants to see how it sits on site. I have the sketch. I don't have three days to model the site.”</blockquote>
+<blockquote>“I had five massing ideas this morning. By the time I model one, I've forgotten why I liked the other four.”</blockquote>
+</div>
+</div>
+
+<div class="wrap band" style="padding-top:0">
+<div class="sec-h"><h2>Eight modules, input to output</h2><p>Each module starts from something a student already has: a sketch, a site photo, a massing model. These are the examples the workshop was taught with.</p></div>
+<div class="mods" id="mods"></div>
+</div>
+
+<div class="wrap band" style="padding-top:0">
+<div class="sec-h"><h2>In the room</h2><p>Four days at I.D.E.A.S, from the first install to the last render.</p></div>
+<div class="photos">
+<figure class="w"><img src="img/ws-group-mural.jpg" alt="Participants and Drupad in front of the Kalamkari mural at I.D.E.A.S" loading="lazy"><figcaption>Day 4 · the group</figcaption></figure>
+<figure class="p"><img src="img/ws-teaching.jpg" alt="Drupad explaining a workflow at the screen" loading="lazy"><figcaption>Day 1 · first workflow</figcaption></figure>
+<figure class="p"><img src="img/ws-room-wide.jpg" alt="Students at laptops facing the projector" loading="lazy"><figcaption>Day 1 · the room</figcaption></figure>
+<figure class="p"><img src="img/ws-walkround.jpg" alt="Drupad walking between desks" loading="lazy"><figcaption>Day 2 · desk to desk</figcaption></figure>
+<figure class="h"><img src="img/ws-room-day3.jpg" alt="Node graphs on students' laptops, Day 3" loading="lazy" style="object-position:50% 70%"><figcaption>Day 3 · building graphs</figcaption></figure>
+<figure class="h"><img src="img/ws-group-2.jpg" alt="Second group photo on the last day" loading="lazy"><figcaption>Day 4 · last session</figcaption></figure>
+</div>
+</div>
+
+<div class="wrap band" style="padding-top:0">
+<div class="sec-h"><h2>Made by participants</h2><p>Renders from participants' own folders, generated during the workshop on their own laptops.</p></div>
+<div class="work">
+<figure><img src="img/p-gauri-l.jpg" alt="Sunset render of a building with violet fins" loading="lazy"><figcaption>Gauri L.</figcaption></figure>
+<figure><img src="img/p-divya-l.jpg" alt="Night render of a glass building under a violet sky" loading="lazy"><figcaption>Divya L.</figcaption></figure>
+<figure><img src="img/p-prapti-b.jpg" alt="Lit pavilion under the Milky Way" loading="lazy"><figcaption>Prapti B.</figcaption></figure>
+<figure><img src="img/p-shreyash-c.jpg" alt="Concrete building on a hill under a starry sky" loading="lazy"><figcaption>Shreyash C.</figcaption></figure>
+<figure><img src="img/p-vanshika-p.jpg" alt="Glass and red cladding building under storm clouds" loading="lazy"><figcaption>Vanshika P.</figcaption></figure>
+</div>
+<div class="names">
+<span class="label">22 of the 35 participants</span>
+<p>Aarya M., Ananya B., Divya L., Gaurav P., Gauri L., Janvi D., Jeet R., Jeshtha B., Lokesh Z., Pari P., Prapti B., Saniya U., Sanjana H., Sanskruti R., Sharyu K., Shreya P., Shreyash C., Shruti J., Sudarshan V., Vanshika G., Vanshika P., Yuvraj W.</p>
+</div>
+</div>
+
+<section class="invite band">
+<div class="wrap inv">
+<div>
+<h2>Run it at your school</h2>
+<p>I can bring this workshop to your college or studio. Four days, eight modules, and every exercise built on your students' own drawings.</p>
+<p>Students work on their own laptops. A quick machine check before day one means no surprises in the room.</p>
+</div>
+<div class="contact">
+<span class="label">Email</span><a href="mailto:adrupad@gmail.com">adrupad@gmail.com</a>
+<span class="label">Phone</span><span class="v">+91 95298 85589</span>
+</div>
+</div>
+</section>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+<div class="wrap band about">
+<div class="pic"><img src="img/drupad.jpg" alt="Portrait of Drupad Ashar"></div>
+<div>
+<h1>About</h1>
+<p class="lead">I'm Drupad Ashar, an architect and Assistant Professor at I.D.E.A.S, Nagpur, the school where I studied.</p>
+<p>I teach design studios to 2nd and 3rd year students: first Toilets as a Second Space, five studios from 2022 to 2025, and then Visualisation and Communication, four studios from 2025 to 2026. As a teacher I don't call a student's idea impractical or impossible; the studio's job is to find out how far it can go.</p>
+<p>From 2018 to 2023 I worked at Malik Architecture, as site architect on the Confidence Group Headquarters in Nagpur and on I.F.Be in Mumbai. Since 2024 I've run D.A.D, a branding and design studio, which is where the AI workflows I teach get built and tested.</p>
+<ul class="tl">
+<li><span class="label">May 2026</span><div><b>ComfyUI for Architects</b><span>Four-day workshop, 35 participants, I.D.E.A.S</span></div></li>
+<li><span class="label">2025 to 2026</span><div><b>Visualisation and Communication studio</b><span>Four studios in three worlds: Enchanted City, Calderra, Lodestone</span></div></li>
+<li><span class="label">2024 onwards</span><div><b>Founder, D.A.D</b><span>Branding and design studio, Nagpur</span></div></li>
+<li><span class="label">Jan 2024</span><div><b>Featured by 361BIT</b><span><a href="https://youtu.be/uZXjEyqrZpE">Introducing the toilet studio on video ↗</a></span></div></li>
+<li><span class="label">2022 to 2025</span><div><b>Toilets as a Second Space</b><span>Five studios, about 60 toilets</span></div></li>
+<li><span class="label">2022 onwards</span><div><b>Assistant Professor, I.D.E.A.S, Nagpur</b><span>Design studios for 2nd and 3rd year B.Arch</span></div></li>
+<li><span class="label">2018 to 2023</span><div><b>Malik Architecture</b><span>Site architect, Confidence Group HQ, Nagpur; I.F.Be, Mumbai</span></div></li>
+<li><span class="label">2018</span><div><b>B.Arch, I.D.E.A.S, Nagpur</b></div></li>
+</ul>
+<div class="contact">
+<span class="label">Email</span><a href="mailto:adrupad@gmail.com">adrupad@gmail.com</a>
+<span class="label">Phone</span><span class="v">+91 95298 85589</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Drupad Ashar · Architect and educator · Nagpur</span><span><a href="mailto:adrupad@gmail.com">adrupad@gmail.com</a> · +91 95298 85589</span></div></footer>
+
+<script>
+{
+const MODS=[
+["M1","Node orientation","The canvas, nodes and wires, built from scratch up to a first generation. Nothing loaded from a preset.",["m1-canvas.jpg"],[],"wide"],
+["M2","Sketch to render","ControlNet reads the drawing's geometry and holds it; material, light and mood come from the prompt.",["m2-in.jpg","m2-out.jpg"],["→"]],
+["M3","Batch generation","One drawing, one prompt, four runs with guidance scaled from 4 to 10, to see what shifts and what holds.",["m3-1.jpg","m3-2.jpg","m3-3.jpg","m3-4.jpg"],["","",""]],
+["M4","Style transfer","Geometry stays fixed while a reference image sets the material and the mood.",["m4-in.jpg","m4-out.jpg","m4-out2.jpg"],["→",""]],
+["M5","Site insertion","A sketch placed into a real street photograph and rendered in context. The mask leaves the rest of the photo untouched.",["m5-in.jpg","m5-out.jpg"],["→"]],
+["M6","Massing study","The roughest early massing read into scale, context and setting, so concept decisions happen sooner.",["m6-in.jpg","m6-out.jpg"],["→"]],
+["M7","Reference blending","Two or more references weighted together into a direction neither had on its own.",["m7-in.jpg","m7-in2.jpg","m7-out.jpg"],["+","→"]],
+["M8","Upscaling","Any render pushed to print resolution, with detail rebuilt rather than stretched. Same crop, before and after.",["m8-in.jpg","m8-out.jpg"],["→"]]
+];
+document.getElementById("mods").innerHTML=MODS.map(m=>{
+const row=m[3].map((f,i)=>`<img src="img/${f}" alt="${m[1]}, image ${i+1} of ${m[3].length}" loading="lazy">`+(m[4][i]?`<i>${m[4][i]}</i>`:"")).join("");
+return `<article class="mod"><div class="imgs ${m[5]||""}">${row}</div><div class="head"><span class="label">${m[0]}</span><h3>${m[1]}</h3></div><p>${m[2]}</p></article>`;
+}).join("");
+
+let sd=7,st="";
+for(let i=0;i<60;i++){sd=sd*16807%2147483647;const x=sd%400;sd=sd*16807%2147483647;const y=sd%380;sd=sd*16807%2147483647;const r=(sd%3)*0.5+0.6;st+=`<circle cx="${x}" cy="${y}" r="${r}" opacity="${0.35+(sd%5)/10}"/>`}
+document.getElementById("stars").innerHTML=st;
+
+const views=["home","teaching","workshops","about"];
+function show(){
+const h=location.hash.replace("#","");
+const v=views.includes(h)?h:"home";
+for(const n of views)document.getElementById("v-"+n).classList.toggle("on",n===v);
+document.querySelectorAll("nav .tab").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+document.title=v==="home"?"Drupad Ashar":"Drupad Ashar · "+v[0].toUpperCase()+v.slice(1);
+window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);
+show();
+}
+</script>
+</body>
+</html>
