@@ -103,6 +103,11 @@ nav .tab[aria-current=page]{background:var(--orange);color:var(--ink)}
 .mod .imgs img{flex:1 1 0;width:0;height:clamp(120px,14vw,190px);object-fit:cover}
 .mod .imgs i{flex:none;font:700 18px/1 var(--mono);font-style:normal;color:var(--orange)}
 .mod .imgs.wide img{height:clamp(150px,17vw,230px);object-fit:contain;background:#1d1d22}
+.mod .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--ink);padding:18px;min-height:clamp(120px,14vw,190px);align-content:center}
+.mod .flow span{font:700 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.35);padding:8px 10px}
+.mod .flow i{font:700 16px/1 var(--mono);font-style:normal;color:var(--orange)}
+.mod .flow .sw{display:flex;gap:4px;flex-basis:100%;margin-top:6px}
+.mod .flow .sw b{flex:1;height:34px;display:flex;align-items:flex-end;padding:4px;font:700 9px/1 var(--mono);color:#141414;letter-spacing:.04em}
 .mod .head{display:flex;gap:12px;align-items:baseline;margin-top:14px}
 .mod .head .label{color:var(--orange)}
 .mod h3{font-size:24px}
@@ -199,7 +204,7 @@ footer a{color:#fff}
 </a>
 </div>
 <div class="col">
-<div class="count"><b>35</b><em>students</em><p>Four days, eight workflows, from the first node on an empty canvas to a print-ready render. May 2026.</p></div>
+<div class="count"><b>35</b><em>students</em><p>Four days, seven workflows, from the first node on an empty canvas to a print-ready render. May 2026.</p></div>
 <a class="door d-ws" href="#workshops">
 <svg class="art" viewBox="0 0 400 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
 <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.4" fill="rgba(255,255,255,.18)"/></pattern></defs>
@@ -271,7 +276,7 @@ footer a{color:#fff}
 <div><b>27 to 30 May</b><span>2026</span></div>
 <div><b>4 days</b><span>at I.D.E.A.S, Nagpur</span></div>
 <div><b>35</b><span>participants</span></div>
-<div><b>8</b><span>modules, M1 to M8</span></div>
+<div><b>7</b><span>modules, M1 to M7</span></div>
 <div><b>0</b><span>lines of code needed</span></div>
 </div>
 </div>
@@ -287,7 +292,7 @@ footer a{color:#fff}
 </div>
 
 <div class="wrap band" style="padding-top:0">
-<div class="sec-h"><h2>Eight modules, input to output</h2><p>Each module starts from something a student already has: a sketch, a site photo, a massing model. These are the examples the workshop was taught with.</p></div>
+<div class="sec-h"><h2>Seven modules, input to output</h2><p>Each module starts from something a student already has: a sketch, a reference photograph, a quick model, a painted colour map. Logic to image, not text to image.</p></div>
 <div class="mods" id="mods"></div>
 </div>
 
@@ -322,7 +327,7 @@ footer a{color:#fff}
 <div class="wrap inv">
 <div>
 <h2>Run it at your school</h2>
-<p>I can bring this workshop to your college or studio. Four days, eight modules, and every exercise built on your students' own drawings.</p>
+<p>I can bring this workshop to your college or studio. Four days, seven modules, and every exercise built on your students' own drawings.</p>
 <p>Students work on their own laptops. A quick machine check before day one means no surprises in the room.</p>
 </div>
 <div class="contact">
@@ -366,18 +371,18 @@ footer a{color:#fff}
 <script>
 {
 const MODS=[
-["M1","Node orientation","The canvas, nodes and wires, built from scratch up to a first generation. Nothing loaded from a preset.",["m1-canvas.jpg"],[],"wide"],
+["M1","Node orientation","What a node is, how a workflow reads left to right, and how nodes group. Orientation only: the first full pipeline comes in M2.",["m1-canvas.jpg"],[],"wide"],
 ["M2","Sketch to render","ControlNet reads the drawing's geometry and holds it; material, light and mood come from the prompt.",["m2-in.jpg","m2-out.jpg"],["→"]],
-["M3","Batch generation","One drawing, one prompt, four runs with guidance scaled from 4 to 10, to see what shifts and what holds.",["m3-1.jpg","m3-2.jpg","m3-3.jpg","m3-4.jpg"],["","",""]],
-["M4","Style transfer","Geometry stays fixed while a reference image sets the material and the mood.",["m4-in.jpg","m4-out.jpg","m4-out2.jpg"],["→",""]],
-["M5","Site insertion","A sketch placed into a real street photograph and rendered in context. The mask leaves the rest of the photo untouched.",["m5-in.jpg","m5-out.jpg"],["→"]],
-["M6","Massing study","The roughest early massing read into scale, context and setting, so concept decisions happen sooner.",["m6-in.jpg","m6-out.jpg"],["→"]],
-["M7","Reference blending","Two or more references weighted together into a direction neither had on its own.",["m7-in.jpg","m7-in2.jpg","m7-out.jpg"],["+","→"]],
-["M8","Upscaling","Any render pushed to print resolution, with detail rebuilt rather than stretched. Same crop, before and after.",["m8-in.jpg","m8-out.jpg"],["→"]]
+["M3","Batch generation","Same drawing, same locked geometry, several material and lighting variations in one run.",["m3-1.jpg","m3-2.jpg","m3-3.jpg","m3-4.jpg"],["","",""]],
+["M4","Style transfer","Mood, palette and atmosphere from a single reference photograph, carried onto the student's own sketch.",[],[],"",["Student sketch","ControlNet","Reference photo","IPAdapter","Render"]],
+["M5","Real-time facade iterations","Students built quick models in the room, then a workflow that watches the SketchUp viewport. Style, context and mood are set once; every change to the model renders live in that style.",[],[],"",["SketchUp view","Screen capture","Canny","ControlNet + IPAdapter","Live render"]],
+["M6","Segmentation","Students painted colour maps of zones, spaces and boundaries. Colour, not line, is the instruction: each colour tells the model what belongs there.",["m6-in.jpg","m6-out.jpg","m6-out2.jpg"],["→",""]],
+["M7","Upscaling","Generate small, then push only the render worth keeping to print resolution, with detail rebuilt rather than stretched. Same crop, before and after.",["m8-in.jpg","m8-out.jpg"],["→"]]
 ];
 document.getElementById("mods").innerHTML=MODS.map(m=>{
 const row=m[3].map((f,i)=>`<img src="img/${f}" alt="${m[1]}, image ${i+1} of ${m[3].length}" loading="lazy">`+(m[4][i]?`<i>${m[4][i]}</i>`:"")).join("");
-return `<article class="mod"><div class="imgs ${m[5]||""}">${row}</div><div class="head"><span class="label">${m[0]}</span><h3>${m[1]}</h3></div><p>${m[2]}</p></article>`;
+const top=m[3].length?`<div class="imgs ${m[5]||""}">${row}</div>`:`<div class="flow">${m[6].map(s=>`<span>${s}</span>`).join("<i>→</i>")}${m[7]?`<div class="sw">${m[7].map(c=>`<b style="background:${c[1]}">${c[0]}</b>`).join("")}</div>`:""}</div>`;
+return `<article class="mod">${top}<div class="head"><span class="label">${m[0]}</span><h3>${m[1]}</h3></div><p>${m[2]}</p></article>`;
 }).join("");
 
 let sd=7,st="";
